@@ -1,0 +1,413 @@
+    :root {
+      --blue: #2a5aa4;
+      --blue-d: #1e4282;
+      --blue-dd: #152f60;
+      --blue-l: #eef4fc;
+      --blue-m: #a8c4f0;
+      --gold: #f4a31d;
+      --gold-d: #d4880d;
+      --gold-l: #fef7e8;
+      --gold-m: #fad27a;
+      --bg: #eef2fa;
+      --white: #ffffff;
+      --surface: #f7f9fd;
+      --border: #dbe4f3;
+      --border2: #aec1de;
+      --text: #182644;
+      --text2: #44597c;
+      --text3: #647a9c;
+      --green: #16a34a;
+      --green-l: #f0fdf4;
+      --amber: #d97706;
+      --amber-l: #fffbeb;
+      --red: #dc2626;
+      --red-l: #fef2f2;
+      --purple: #7c3aed;
+      --r-sm: 8px;
+      --r: 12px;
+      --r-lg: 18px;
+      --r-xl: 24px;
+      --sh-soft: 0 4px 20px -2px rgba(24, 38, 68, 0.06), 0 2px 6px -1px rgba(24, 38, 68, 0.04);
+      --sh-lift: 0 12px 32px -4px rgba(24, 38, 68, 0.14), 0 4px 12px -2px rgba(24, 38, 68, 0.08);
+      --sh-glow-blue: 0 0 0 3.5px rgba(42, 90, 164, 0.18), 0 8px 24px rgba(42, 90, 164, 0.25);
+      --sh-glow-gold: 0 0 0 3.5px rgba(244, 163, 29, 0.2), 0 8px 24px rgba(244, 163, 29, 0.25);
+    }
+
+    /* @Mention Autocomplete Dropdown */
+    .mention-autocomplete-menu {
+      position: absolute;
+      z-index: 99999;
+      background: #ffffff;
+      border: 1.5px solid var(--blue-m);
+      border-radius: 16px;
+      box-shadow: 0 10px 32px rgba(21, 47, 96, 0.22);
+      max-height: 220px;
+      overflow-y: auto;
+      min-width: 230px;
+      padding: 6px;
+      animation: mentionPop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes mentionPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .mention-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.12s ease;
+    }
+
+    .mention-item:hover,
+    .mention-item.active {
+      background: var(--blue-l);
+      color: var(--blue);
+      transform: translateX(2px);
+    }
+
+    .mention-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-d), var(--blue));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex: 0 0 auto;
+      overflow: hidden;
+    }
+
+    .mention-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bulletin-reply-tag {
+      font-weight: 800 !important;
+      color: var(--blue) !important;
+      background: var(--blue-l) !important;
+      border: 1px solid var(--blue-m) !important;
+      padding: 2px 8px !important;
+      border-radius: 10px !important;
+      margin-right: 4px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 2px !important;
+      box-shadow: 0 1px 3px rgba(42, 90, 164, 0.1) !important;
+    }
+
+    /* ============================================================
+   MASTER UI WOW THEME - CẢI TIẾN TOÀN BỘ GIAO DIỆN HỆ THỐNG
+   ============================================================ */
+    :root {
+      --blue: #2563eb;
+      --blue-d: #1d4ed8;
+      --blue-dd: #0f172a;
+      --blue-l: #eff6ff;
+      --blue-m: #93c5fd;
+      --gold: #f59e0b;
+      --gold-d: #d97706;
+      --gold-l: #fffbeb;
+      --gold-m: #fde68a;
+      --bg: #f1f5f9;
+      --white: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --border2: #cbd5e1;
+      --text: #0f172a;
+      --text2: #334155;
+      --text3: #64748b;
+      --green: #10b981;
+      --green-l: #ecfdf5;
+      --green-m: #a7f3d0;
+      --amber: #f59e0b;
+      --amber-l: #fffbeb;
+      --red: #ef4444;
+      --red-l: #fef2f2;
+      --purple: #8b5cf6;
+      --purple-l: #f5f3ff;
+      --r-sm: 8px;
+      --r: 12px;
+      --r-lg: 18px;
+      --r-xl: 24px;
+      --sh-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      --sh-lift: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --sh-glow-blue: 0 0 0 3.5px rgba(37, 99, 235, 0.18), 0 8px 24px rgba(37, 99, 235, 0.25);
+      --sh-glow-gold: 0 0 0 3.5px rgba(245, 158, 11, 0.2), 0 8px 24px rgba(245, 158, 11, 0.25);
+    }
+
+    body {
+      background: #f1f5f9 !important;
+      color: var(--text) !important;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Header nâng cấp sang trọng */
+    .hdr {
+      background: linear-gradient(135deg, #0b152c 0%, #1e3a70 55%, #164e63 100%) !important;
+      border-bottom: 3px solid var(--gold) !important;
+      box-shadow: 0 6px 24px rgba(11, 21, 44, 0.4) !important;
+      padding: 12px 28px !important;
+    }
+
+    .hdr-title {
+      font-size: 17px !important;
+      font-weight: 900 !important;
+      color: #ffffff !important;
+      letter-spacing: -0.3px;
+    }
+
+    .hdr-sub {
+      color: rgba(255, 255, 255, 0.8) !important;
+      font-size: 10.5px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.8px;
+    }
+
+    .user-badge {
+      background: rgba(255, 255, 255, 0.12) !important;
+      backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      border-radius: 12px !important;
+      padding: 6px 14px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .user-badge:hover {
+      background: rgba(255, 255, 255, 0.2) !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+    }
+
+    /* 2. Navigation Tabs Bar dạng Pill nổi bật */
+    .tabs {
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+      padding: 8px 16px !important;
+      display: flex !important;
+      gap: 6px !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      border-radius: 20px !important;
+      padding: 7px 16px !important;
+      font-size: 12.5px !important;
+      font-weight: 800 !important;
+      color: var(--text2) !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      white-space: nowrap !important;
+    }
+
+    .tab:hover {
+      background: var(--surface) !important;
+      color: var(--blue) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    /* 3. Phím bấm General Buttons & Cards */
+    .btn {
+      border-radius: 12px !important;
+      font-weight: 800 !important;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .btn:active {
+      transform: scale(0.97) !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-d) 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3) !important;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1.5px) !important;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4) !important;
+    }
+
+    .card,
+    .dsh-card,
+    .stbl-card,
+    .swap-card,
+    .swap-open-card,
+    .acc-card,
+    .holiday-item,
+    .kpi {
+      border-radius: 20px !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--sh-soft) !important;
+      background: #ffffff !important;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .card:hover,
+    .acc-card:hover,
+    .kpi:hover,
+    .dsh-card:hover,
+    .swap-card:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: var(--sh-lift) !important;
+      border-color: rgba(37, 99, 235, 0.25) !important;
+    }
+
+    /* 4. Controls Bar (Bộ chọn Tháng / Năm) */
+    .controls,
+    .ctrl-bar {
+      background: #ffffff !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 18px !important;
+      padding: 12px 18px !important;
+      box-shadow: var(--sh-soft) !important;
+    }
+
+    .ctrl-bar select,
+    .ctrl-bar input,
+    select,
+    input[type="text"],
+    input[type="password"] {
+      border-radius: 10px !important;
+      border: 1.5px solid var(--border2) !important;
+      padding: 6px 12px !important;
+      font-weight: 700 !important;
+      color: var(--text) !important;
+      background: var(--surface) !important;
+      outline: none !important;
+      transition: all 0.15s ease !important;
+    }
+
+    .ctrl-bar select:focus,
+    .ctrl-bar input:focus,
+    select:focus,
+    input:focus {
+      border-color: var(--blue) !important;
+      background: #ffffff !important;
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12) !important;
+    }
+
+    /* 5. Ma trận lịch trực (Matrix Table Grid) */
+    .matrix-wrap {
+      border-radius: 18px !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--sh-soft) !important;
+      background: #ffffff !important;
+    }
+
+    table.mx th {
+      background: linear-gradient(135deg, #152f60 0%, #2a5aa4 60%, #1e4282 100%) !important;
+      color: #ffffff !important;
+      font-weight: 800 !important;
+      border-color: rgba(255, 255, 255, 0.22) !important;
+    }
+
+    table.mx th.th-nm,
+    table.mx th.th-nm2 {
+      background: linear-gradient(135deg, #152f60 0%, #2a5aa4 100%) !important;
+      color: #ffffff !important;
+    }
+
+    table.mx th.today-th {
+      background: linear-gradient(135deg, #f4a31d 0%, #d4880d 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 10px rgba(244, 163, 29, 0.5) !important;
+    }
+
+    table.mx td.nm {
+      background: #f8fafc !important;
+      font-weight: 800 !important;
+      color: var(--text) !important;
+      border-right: 2px solid var(--border) !important;
+    }
+
+    table.mx td.dc {
+      border-radius: 8px !important;
+      transition: all 0.12s ease !important;
+    }
+
+    table.mx td.dc:hover {
+      transform: scale(1.08) !important;
+      z-index: 10 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+    }
+
+    /* 6. Modals & Dialogs */
+    .modal,
+    .dialog-box {
+      border-radius: 24px !important;
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28) !important;
+      border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    }
+
+    #syncStatus {
+      border-radius: 20px !important;
+      box-shadow: var(--sh-lift) !important;
+    }
+
+    /* 7. Stats & Dashboard KPIs */
+    .kpi-val,
+    .dsh-kpi-val {
+      font-weight: 900 !important;
+      letter-spacing: -0.5px !important;
+    }
+
+    .kpi.blue {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+      border-color: #bfdbfe !important;
+    }
+
+    .kpi.gold {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+      border-color: #fde68a !important;
+    }
+
+    .kpi.green {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+      border-color: #a7f3d0 !important;
+    }
+
+    .kpi.red {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+      border-color: #fecaca !important;
+    }
+
+    .kpi.teal {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%) !important;
+      border-color: #99f6e4 !important;
+    }

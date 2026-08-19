@@ -1,0 +1,6471 @@
+/* ============================================================
+   🎮 GAMES / ENTERTAINMENT SECTION - E-SPORTS ULTRA PREMIUM UI
+   ============================================================ */
+:root {
+  --g-bg-dark: #0f172a;
+  --g-card-bg: #ffffff;
+  --g-border: #e2e8f0;
+  --g-blue: #2563eb;
+  --g-red: #e11d48;
+  --g-gold: #d97706;
+  --g-green: #10b981;
+}
+
+.games-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 0 20px;
+}
+
+.games-shell img,
+.g-hero-banner img,
+.g-arena-container img {
+  max-width: 100%;
+}
+
+/* 1. TOP GAMING BANNER & CONTROL BAR */
+.g-hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  border-radius: 20px;
+  padding: 18px 24px;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.g-hero-banner::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+.g-hero-title-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.g-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(99, 102, 241, 0.25);
+  border: 1px solid rgba(165, 180, 252, 0.3);
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.g-hero-badge .live-dot {
+  width: 7px;
+  height: 7px;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.g-hero-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.g-hero-sub {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.g-hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+/* 🪙 VISCOIN WALLET PILL */
+.g-wallet-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 4px 12px 4px 6px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.g-wallet-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.g-wallet-pill img {
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+}
+
+.g-wallet-pill span {
+  display: flex;
+  flex-direction: column;
+}
+
+.g-wallet-pill small {
+  font-size: 9px;
+  color: #fcd34d;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.g-wallet-pill strong {
+  font-size: 13px;
+  font-weight: 900;
+  color: #fbbf24;
+}
+
+.g-quick-join-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 2px 4px 2px 10px;
+  gap: 4px;
+}
+
+.g-quick-join-box input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  width: 100px;
+  outline: none;
+}
+
+.g-quick-join-box input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.g-quick-join-btn {
+  background: #3b82f6 !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 5px 10px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+.sound-toggle-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  cursor: pointer;
+}
+
+/* 2. MAIN LOBBY GRID */
+.g-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.g-online-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -4px 0 14px;
+  padding: 9px 12px;
+  border: 1px solid #cfe0f5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(30, 64, 175, .05);
+}
+
+.g-online-strip>strong {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #253858;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.g-online-users {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.g-online-user {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 4px;
+  border: 1px solid #d8e4f4;
+  border-radius: 999px;
+  background: #f8fbff;
+  color: #405473;
+  font-size: 10px;
+}
+
+.g-online-avatar {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.g-online-user i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px #dcfce7;
+}
+
+.g-online-empty {
+  color: #7890ae;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.g-coin-admin-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(210px, 300px) 140px 110px;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #f2c14d;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffaf0, #fff3c4);
+  box-shadow: 0 6px 16px rgba(146, 92, 8, .1);
+}
+
+.g-coin-admin-panel > div {
+  display: grid;
+  gap: 2px;
+}
+
+.g-coin-admin-panel strong {
+  color: #8a5200;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.g-coin-admin-panel small {
+  color: #8b6b38;
+  font-size: 9px;
+}
+
+.g-coin-admin-panel select,
+.g-coin-admin-panel input,
+.g-coin-admin-panel button {
+  width: 100%;
+  height: 36px;
+  border-radius: 9px;
+  font: 800 11px "Be Vietnam Pro", sans-serif;
+}
+
+.g-coin-admin-panel select,
+.g-coin-admin-panel input {
+  padding: 0 9px;
+  border: 1px solid #e6bd63;
+  background: #fff;
+  color: #17233d;
+}
+
+.g-coin-admin-panel button {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #d88900, #f2a515);
+  box-shadow: 0 5px 11px rgba(189, 111, 0, .22);
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+@media (hover: hover) {
+  .g-coin-admin-panel button:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 8px 16px rgba(189, 111, 0, .3);
+  }
+}
+
+@media (max-width: 760px) {
+  .g-coin-admin-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .g-coin-admin-panel > div,
+  .g-coin-admin-panel select {
+    grid-column: 1 / -1;
+  }
+}
+
+.g-game-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.g-hero-card {
+  border-radius: 18px;
+  padding: 14px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.g-hero-card.caro {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 60%, #075985 100%);
+}
+
+.g-hero-card.xiangqi {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 60%, #450a0a 100%);
+}
+
+.g-hero-card.battleship {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 60%, #134e4a 100%);
+}
+
+.g-hero-card.twentyone {
+  background: linear-gradient(135deg, #6b1027 0%, #991b1b 55%, #451a03 100%);
+}
+
+.g-hero-card.noitu {
+  background: linear-gradient(135deg, #db2777 0%, #be185d 60%, #831843 100%);
+}
+
+.g-hero-card-tag {
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.g-hero-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 10px;
+  text-align: center;
+}
+
+.g-hero-card-icon {
+  font-size: 30px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.g-hero-card-tag,
+.g-hero-card p,
+.g-game-card-balance {
+  display: none !important;
+}
+
+.g-game-logo {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  margin: 4px 0 12px;
+  filter: drop-shadow(0 7px 9px rgba(0, 0, 0, .28));
+}
+
+.caro-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow: hidden;
+  border: 3px solid #7dd3fc;
+  border-radius: 14px;
+  background: rgba(8, 47, 73, .58);
+}
+
+.caro-logo span {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #fff;
+  font-size: 29px;
+  font-weight: 1000;
+  line-height: 1;
+}
+
+.caro-logo span:nth-child(odd) {
+  color: #fb7185;
+}
+
+.xiangqi-logo {
+  display: grid;
+  place-items: center;
+  border: 4px double #fde68a;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 0 56%, #b91c1c 58%);
+  color: #991b1b;
+  box-shadow: 0 0 0 3px rgba(127, 29, 29, .72);
+}
+
+.xiangqi-logo span {
+  font: 900 43px serif;
+}
+
+.battleship-logo {
+  overflow: hidden;
+  border: 2px solid #99f6e4;
+  border-radius: 15px;
+  background: linear-gradient(#164e63 0 58%, #0891b2 59% 66%, #0e7490 67%);
+}
+
+.battleship-logo .ship-body {
+  position: absolute;
+  top: 15px;
+  left: 21px;
+  color: #e2e8f0;
+  font-size: 43px;
+  transform: scaleX(1.35) rotate(45deg);
+  text-shadow: 7px -7px 0 #cbd5e1;
+}
+
+.battleship-logo .ship-wave {
+  position: absolute;
+  right: 7px;
+  bottom: -6px;
+  color: #a5f3fc;
+  font-size: 43px;
+  font-weight: 900;
+}
+
+.twentyone-logo .card-back,
+.twentyone-logo .card-front {
+  position: absolute;
+  width: 52px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  font-weight: 1000;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, .35);
+}
+
+.twentyone-logo .card-back {
+  left: 2px;
+  top: 1px;
+  background: #fff;
+  color: #111827;
+  transform: rotate(-10deg);
+  font-size: 18px;
+}
+
+.twentyone-logo .card-front {
+  right: 1px;
+  bottom: 0;
+  background: repeating-linear-gradient(135deg, #1d4ed8 0 5px, #172554 5px 10px);
+  color: #fde047;
+  transform: rotate(8deg);
+  font-size: 23px;
+}
+
+.noitu-logo {
+  display: grid;
+  grid-template-columns: 1fr 18px 1fr;
+  grid-template-rows: 1fr 15px;
+  place-items: center;
+  position: relative;
+  padding: 17px 7px 6px;
+  box-sizing: border-box;
+  border-radius: 24px 24px 18px 18px;
+  background: radial-gradient(circle at 50% 18%, #fef3c7 0 7%, transparent 8%), linear-gradient(145deg, #9d174d, #5b21b6);
+  border: 3px solid #fbbf24;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), 0 7px 16px rgba(56, 20, 75, .38);
+}
+
+.g-transfer-open-btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #fff;
+  padding: 10px 14px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+}
+
+.g-transfer-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(5px);
+}
+
+.g-transfer-modal {
+  width: min(430px, 100%);
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff, #f8fbff);
+  color: #172033;
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.38);
+}
+
+.g-transfer-modal header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.g-transfer-modal header div { display: grid; gap: 3px; }
+.g-transfer-modal header strong { font-size: 21px; letter-spacing: -.02em; }
+.g-transfer-modal header small { color: #64748b; }
+
+.g-transfer-close {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f7;
+  color: #334155;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.g-transfer-balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.g-transfer-balance strong { color: #1d4ed8; font-size: 18px; }
+.g-transfer-modal label { display: grid; gap: 6px; font-weight: 800; }
+.g-transfer-modal label small { color: #64748b; font-weight: 500; }
+.g-transfer-modal select,
+.g-transfer-modal input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #172033;
+  padding: 11px 12px;
+  font: inherit;
+}
+
+.g-transfer-modal select:focus,
+.g-transfer-modal input:focus {
+  outline: 3px solid rgba(37, 99, 235, 0.15);
+  border-color: #2563eb;
+}
+
+.g-transfer-warning {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.g-transfer-submit {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+.g-transfer-submit b { font-size: 18px; }
+.g-transfer-submit.is-loading b { display: none; }
+.g-transfer-progress:empty { display: none; }
+.g-transfer-progress { display:flex; align-items:center; gap:8px; color:#475569; font-size:11px; font-weight:700; }
+.g-transfer-progress i { width:14px; height:14px; border:2px solid #bfdbfe; border-top-color:#2563eb; border-radius:50%; animation:gTransferSpin .7s linear infinite; }
+.g-transfer-progress .error { color:#b91c1c; }
+@keyframes gTransferSpin { to { transform:rotate(360deg); } }
+
+.g-transfer-submit:disabled { opacity: 0.6; cursor: wait; }
+
+.g-transfer-audit-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.g-transfer-audit-filter select {
+  min-width: 180px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  padding: 7px 9px;
+  color: #1e293b;
+  font: inherit;
+}
+
+.g-transfer-audit-scroll { overflow-x: auto; }
+.g-transfer-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.g-transfer-summary>div { padding:12px 14px; border:1px solid #dbeafe; border-radius:13px; background:linear-gradient(145deg,#f8fbff,#eef6ff); }
+.g-transfer-summary small,.g-transfer-summary strong,.g-transfer-summary span { display:block; }
+.g-transfer-summary small { color:#64748b; font-size:10px; font-weight:800; text-transform:uppercase; }
+.g-transfer-summary strong { margin-top:4px; color:#172033; font-size:17px; }
+.g-transfer-summary span { margin-top:2px; color:#2563eb; font-size:11px; font-weight:800; }
+
+.g-coin-received-popup { position:fixed; right:22px; bottom:22px; z-index:10150; width:min(360px,calc(100vw - 32px)); display:grid; grid-template-columns:54px 1fr; gap:13px; padding:18px; border:1px solid #fde68a; border-radius:20px; background:linear-gradient(145deg,#fffdf4,#fff7d6); color:#422006; box-shadow:0 22px 60px rgba(120,53,15,.28); transform:translateY(24px); opacity:0; transition:.25s ease; }
+.g-coin-received-popup.show { transform:none; opacity:1; }
+.g-coin-received-popup>button { position:absolute; top:8px; right:9px; width:28px; height:28px; border:0; border-radius:50%; background:#fff3c4; color:#92400e; font-size:20px; cursor:pointer; }
+.g-coin-received-icon { display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:linear-gradient(145deg,#fbbf24,#f59e0b); font-size:29px; box-shadow:inset 0 0 0 4px #fff8,0 8px 20px #d9770633; }
+.g-coin-received-popup small { color:#a16207; font-size:10px; font-weight:900; letter-spacing:.08em; }
+.g-coin-received-popup strong { display:block; margin:2px 28px 2px 0; color:#b45309; font-size:20px; }
+.g-coin-received-popup p { margin:4px 0; font-size:13px; }
+.g-coin-received-popup time { color:#78716c; font-size:10px; }
+@media(max-width:700px){.g-transfer-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.g-coin-received-popup{right:16px;bottom:16px}}
+
+.g-transfer-audit-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.g-transfer-audit-table th,
+.g-transfer-audit-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.g-transfer-audit-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.g-transfer-audit-table td strong,
+.g-transfer-audit-table td small { display: block; }
+.g-transfer-audit-table td small { margin-top: 2px; color: #64748b; }
+.g-transfer-audit-table code { color: #475569; font-size: 10px; }
+.g-transfer-audit-table .g-transfer-amount { color: #047857; font-weight: 900; }
+
+.noitu-ai-difficulty { grid-column:1 / -1; border-color:#f9a8d4 !important; font-weight:800; }
+.g-hero-card.vtv-card { background:linear-gradient(155deg,#4c1d95,#9f1239); border-color:#fbbf24; }
+.g-hero-card.vtv-card .g-btn-create { background:linear-gradient(135deg,#f59e0b,#dc2626); color:#fff; }
+
+.noitu-logo-crown {
+  position: absolute;
+  top: -15px;
+  color: #fbbf24;
+  font-size: 31px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 2px rgba(76,29,149,.55));
+}
+
+.noitu-logo-tile {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 31px;
+  border-radius: 8px;
+  color: #fff;
+  font: 900 10px/1 "Be Vietnam Pro", sans-serif;
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: 0 4px 8px rgba(0,0,0,.25);
+}
+
+.noitu-logo-tile.tile-noi { background: linear-gradient(145deg, #f43f5e, #be123c); transform: rotate(-6deg); }
+.noitu-logo-tile.tile-tu { background: linear-gradient(145deg, #8b5cf6, #6d28d9); transform: rotate(6deg); }
+.noitu-logo-knot { color: #fde68a; font-size: 20px; font-weight: 900; text-shadow: 0 2px 3px rgba(0,0,0,.35); }
+.noitu-logo small { grid-column: 1 / -1; color: #fff7d6; font: 800 6.5px/1 "Be Vietnam Pro", sans-serif; letter-spacing: .8px; }
+
+.g-hero-card h3 {
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-size: 16px;
+  font-weight: 900;
+  margin: 2px 0;
+  color: #fff;
+  letter-spacing: -0.2px;
+}
+
+.g-hero-card p {
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.g-hero-card-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 0;
+}
+
+.g-hero-card-foot .g-btn-create {
+  grid-column: 1 / -1;
+}
+
+.g-game-card-balance {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 9px;
+  background: rgba(8, 25, 58, .3);
+  color: rgba(255, 255, 255, .9);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: "Be Vietnam Pro", sans-serif !important;
+}
+
+.g-game-card-balance b {
+  color: #fff2a8;
+  font-size: 11px;
+  font-family: "Be Vietnam Pro", sans-serif !important;
+}
+
+.game-time-select,
+.game-stake-select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  padding: 5px 4px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #17233d;
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-size: 11px;
+  font-weight: 800;
+  outline: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-btn-create {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.g-btn-create:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* 3. ROOMS LIST */
+.g-section-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.g-section-header {
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.g-section-header strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.g-room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  max-height: 250px;
+  overflow: auto;
+}
+
+.g-room-grid>.game-empty {
+  grid-column: 1 / -1;
+}
+
+.g-room-card-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.g-room-host-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.g-room-type-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  flex-shrink: 0;
+}
+
+.g-room-type-badge.xq {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.g-room-type-badge.naval {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.g-room-meta strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: block;
+}
+
+.g-room-meta small {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 1px;
+  display: block;
+}
+
+.g-room-code-tag {
+  font-family: monospace;
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #334155;
+}
+
+.g-stake-text {
+  color: #b45309;
+}
+
+.g-btn-join {
+  position: relative;
+  overflow: hidden;
+  background: #2563eb !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  border: none !important;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+@media (hover: hover) {
+  .g-btn-create:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(2, 6, 23, .24);
+    filter: brightness(1.04);
+  }
+
+  .g-btn-join:not(:disabled):hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .32);
+    filter: brightness(1.08);
+  }
+
+  .g-hero-card-foot select:hover,
+  .g-hero-card-foot .game-time-select:hover,
+  .g-hero-card-foot .game-stake-select:hover {
+    border-color: #fde68a;
+    box-shadow: 0 0 0 3px rgba(253, 230, 138, .2);
+  }
+}
+
+.g-btn-create:not(:disabled):active,
+.g-btn-join:not(:disabled):active {
+  transform: translateY(0) scale(.98);
+  transition-duration: .06s;
+}
+
+/* 4. LEADERBOARD & RECENT MATCHES */
+.g-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.g-leaderboard-list,
+.g-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.g-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.g-rank-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 13px;
+  background: #f1f5f9;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.g-rank-item:nth-child(1) .g-rank-badge {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.g-rank-item:nth-child(2) .g-rank-badge {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.g-rank-item:nth-child(3) .g-rank-badge {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.g-rank-item img,
+.g-rank-item .game-avatar {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+  border: 2px solid #cbd5e1 !important;
+  background: #e2e8f0 !important;
+}
+
+.g-rank-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.g-rank-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g-rank-info small {
+  font-size: 11px;
+  color: #64748b;
+  display: block;
+  margin-top: 1px;
+}
+
+.g-rank-wins {
+  font-weight: 900;
+  font-size: 12.5px;
+  color: #d97706;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.g-coin-rank-card {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, #fffbeb, #fff);
+}
+
+.g-coin-rank-item .g-rank-wins {
+  color: #b45309;
+}
+
+.g-coin-ranks-section {
+  margin-top: 0;
+}
+
+.g-coin-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+}
+
+.g-coin-rank-grid>div {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.g-coin-rank-grid h4 {
+  margin: 0;
+  padding: 11px 13px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  color: #17233d;
+}
+
+.g-coin-rank-grid .g-leaderboard-list {
+  padding: 10px;
+  gap: 7px;
+}
+
+.g-coin-rank-grid .g-rank-item {
+  padding: 8px;
+}
+
+.g-history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.g-history-item-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.g-history-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.g-history-info strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g-history-info small {
+  font-size: 10.5px;
+  color: #64748b;
+  display: block;
+}
+
+/* 5. IN-GAME ARENA LAYOUT */
+.g-arena-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-arena-top-bar {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  border-radius: 14px;
+  padding: 10px 18px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.g-arena-title {
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.g-arena-code-pill {
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #fbbf24;
+}
+
+.g-arena-stake {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.2);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.g-arena-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.g-arena-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.g-arena-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.g-player-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.g-player-card.turn {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  box-shadow: inset 0 0 0 1px #f59e0b;
+}
+
+.g-player-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.g-player-card img,
+.g-player-card .game-avatar {
+  width: 36px !important;
+  height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #cbd5e1 !important;
+  background: #e2e8f0 !important;
+}
+
+.g-player-name strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: block;
+}
+
+.g-player-name small {
+  font-size: 11px;
+  color: #64748b;
+  display: block;
+}
+
+.g-player-balance {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 3px;
+  padding: 3px 7px;
+  border: 1px solid #f2d48a;
+  border-radius: 999px;
+  background: #fff8df;
+  color: #9a5b05;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.g-player-symbol-badge {
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.g-board-stage {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+}
+
+/* Caro Board 15x15 */
+.caro-board {
+  --caro-cell: 28px;
+  display: grid;
+  grid-template-columns: repeat(15, var(--caro-cell));
+  background: linear-gradient(135deg, #fce0a6 0%, #e5b364 100%);
+  border: 4px solid #7c4a12;
+  padding: 4px;
+  border-radius: 10px;
+  user-select: none;
+}
+
+.caro-cell {
+  width: var(--caro-cell);
+  height: var(--caro-cell);
+  border: 1px solid rgba(124, 74, 18, 0.4);
+  background: transparent;
+  font-size: 20px;
+  font-weight: 900;
+  color: #1d4ed8;
+  padding: 0;
+  line-height: var(--caro-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.caro-cell.p2 {
+  color: #dc2626;
+}
+
+.caro-cell.last {
+  background: #fef08a !important;
+  box-shadow: inset 0 0 0 2px #f59e0b;
+}
+
+/* Xiangqi Board */
+.xiangqi-board-wrapper {
+  position: relative;
+  background: linear-gradient(135deg, #e6be8a 0%, #d89f50 100%);
+  border: 6px solid #60380c;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.xiangqi-board {
+  display: grid;
+  grid-template-columns: repeat(9, 44px);
+  background: #e6be8a;
+  border: 1px solid #7c4a12;
+  user-select: none;
+}
+
+.xiangqi-cell {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(124, 74, 18, 0.45);
+  background: transparent;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.xiangqi-river-row {
+  grid-column: 1 / -1;
+  height: 30px;
+  background: #e1b276;
+  border: 1px solid #7c4a12;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-weight: 900;
+  font-size: 15px;
+  color: #60380c;
+  letter-spacing: 12px;
+}
+
+.xiangqi-piece {
+  width: 38px;
+  height: 38px;
+  margin: auto;
+  border: 2px solid #dc2626;
+  outline: 1px solid #b91c1c;
+  outline-offset: -3px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fef3c7 65%, #fde68a 100%);
+  font-weight: 900;
+  font-size: 20px;
+  color: #dc2626;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.xiangqi-piece.black {
+  border-color: #1e293b;
+  outline-color: #0f172a;
+  color: #0f172a;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 65%, #cbd5e1 100%);
+}
+
+.xiangqi-cell.selected {
+  background: #fef08a !important;
+}
+
+.xiangqi-cell.selected .xiangqi-piece {
+  box-shadow: 0 0 0 3px #f59e0b, 0 4px 10px rgba(245, 158, 11, 0.4);
+}
+
+.xiangqi-cell.last {
+  background: rgba(254, 240, 138, 0.7) !important;
+}
+
+.xiangqi-cell.valid-move::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ============================================================
+   ⚓ 6. HẢI CHIẾN 12×12 ULTRA PREMIUM VECTOR DESIGN & LAST SHOT BEACON
+   ============================================================ */
+
+.battle-placement {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) auto;
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+}
+
+.battle-tools {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1.5px solid #0284c7;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+}
+
+.battle-fleet-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.battle-fleet-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.battle-fleet-picker button.active {
+  border-color: #0284c7;
+  background: #e0f2fe;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+}
+
+.battle-fleet-picker button.done {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+
+/* Grid Wrapper with Coordinates Header & Sidebar */
+.battle-grid-wrap {
+  --cell: 32px;
+  position: relative;
+  width: calc(var(--cell) * 12);
+  height: calc(var(--cell) * 12);
+  margin: auto;
+  border: 3px solid #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0f172a 100%);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+}
+
+.battle-grid {
+  display: grid;
+  grid-template-columns: repeat(12, var(--cell));
+  grid-template-rows: repeat(12, var(--cell));
+  position: relative;
+  z-index: 2;
+}
+
+.battle-cell {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  cursor: crosshair;
+  position: relative;
+}
+
+.battle-cell:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.battle-cell.reef {
+  background: #475569;
+  cursor: not-allowed;
+  font-size: 14px;
+}
+
+.battle-cell.hit {
+  background: rgba(239, 68, 68, 0.45);
+  color: #ffffff;
+}
+
+.battle-cell.miss {
+  background: rgba(2, 132, 199, 0.35);
+  color: #bae6fd;
+  font-size: 20px;
+}
+
+/* GHOST PREVIEW HOVER IN PLACEMENT MODE */
+.battle-cell.ghost-valid {
+  background: rgba(16, 185, 129, 0.55) !important;
+  outline: 2px dashed #10b981 !important;
+  outline-offset: -2px;
+}
+
+.battle-cell.ghost-invalid {
+  background: rgba(239, 68, 68, 0.55) !important;
+  outline: 2px dashed #ef4444 !important;
+  outline-offset: -2px;
+}
+
+/* 🎯 CRITICAL: LAST SHOT BEACON HIGHLIGHT FOR OPPONENT'S LATEST SHOT */
+.battle-cell.last-shot {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: -2px;
+  z-index: 25 !important;
+  animation: lastShotBeacon 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes lastShotBeacon {
+  0% {
+    box-shadow: inset 0 0 0 4px #ef4444, 0 0 15px #ef4444;
+  }
+
+  100% {
+    box-shadow: inset 0 0 0 4px #f59e0b, 0 0 25px #f59e0b;
+  }
+}
+
+.battle-cell.last-shot::before {
+  content: "🎯 NƯỚC MỚI";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.6);
+  z-index: 30;
+}
+
+/* Ship Vector Containers Overlay */
+.battle-ship-slot {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+  left: calc(var(--c) * var(--cell));
+  top: calc(var(--r) * var(--cell));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  cursor: grab;
+}
+
+.battle-ship-slot.vertical {
+  width: var(--cell);
+  height: calc(var(--len) * var(--cell));
+}
+
+.battle-ship-slot.horizontal {
+  width: calc(var(--len) * var(--cell));
+  height: var(--cell);
+}
+
+.ship-vector-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Dual Area Split Container */
+.battle-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.battle-dual h4 {
+  text-align: center;
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.battle-fight-wrap {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Chế độ một màn hình cho Caro, Cờ Tướng và Hải Chiến. */
+body.standard-game-active {
+  overflow: hidden;
+}
+
+body.standard-game-active #tGames.active {
+  position: fixed;
+  top: var(--twentyone-game-top, 123px);
+  right: 0;
+  bottom: var(--twentyone-game-bottom, 0px);
+  left: 0;
+  z-index: 150;
+  display: block;
+  overflow: hidden;
+  padding: 7px 10px;
+  background: #0f172a;
+}
+
+body.standard-game-active #gamesRoot,
+body.standard-game-active .games-shell.g-arena-container {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+}
+
+body.standard-game-active .games-shell.g-arena-container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  border-radius: 24px;
+}
+
+body.standard-game-active .g-arena-top-bar {
+  flex: 0 0 auto;
+  min-height: 48px;
+}
+
+body.standard-game-active .g-arena-status-strip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+  border-radius: 14px;
+  margin: 6px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+body.standard-game-active .g-arena-status-strip .game-clock {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+body.standard-game-active .g-arena-status-strip .g-match-status-text {
+  font-weight: 900;
+  font-size: 14px;
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+body.standard-game-active .g-arena-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+body.standard-game-active .g-arena-quick-actions .btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+body.standard-game-active .g-arena-grid {
+  flex: 1 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: 1fr !important;
+  overflow: hidden !important;
+}
+
+body.standard-game-active .g-arena-main {
+  flex: 1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+body.standard-game-active .g-player-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 850px;
+  min-height: 44px;
+  padding: 6px 16px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.standard-game-active .g-player-card .g-player-name strong {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  font-size: 14px !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
+
+body.standard-game-active .g-player-card .g-player-name small {
+  color: #fef08a !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+}
+
+body.standard-game-active .g-player-symbol-badge {
+  font-weight: 900 !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.standard-game-active .g-board-stage {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Mỗi trò dùng một sân đấu độc lập. Kích thước bàn được games.js đo theo
+   phần diện tích thực còn lại, vì vậy tuyệt đối không cho bàn tự tạo scrollbar. */
+body.standard-game-active .g-board-stage {
+  container-type: size;
+  isolation: isolate;
+}
+
+body.standard-game-active .caro-theme .g-board-stage,
+body.standard-game-active .xiangqi-theme .g-board-stage {
+  overflow: hidden !important;
+}
+
+body.standard-game-active .caro-theme .caro-board {
+  --caro-cell: 26px;
+  flex: 0 0 auto;
+  box-sizing: content-box;
+}
+
+body.standard-game-active .xiangqi-theme .xiangqi-board-wrapper {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+/* Bàn Cờ Tướng là 9 x 10 giao điểm, không phải 9 x 10 ô vuông. */
+.xiangqi-board {
+  --xiangqi-cell: 40px;
+  position: relative;
+  display: block;
+  width: calc(var(--xiangqi-cell) * 9);
+  height: calc(var(--xiangqi-cell) * 10);
+  border: 0;
+  overflow: hidden;
+}
+
+.xiangqi-line-layer {
+  position: absolute;
+  z-index: 0;
+  left: calc(var(--xiangqi-cell) / 2);
+  top: calc(var(--xiangqi-cell) / 2);
+  width: calc(var(--xiangqi-cell) * 8);
+  height: calc(var(--xiangqi-cell) * 9);
+  border: 1.5px solid #70400f;
+  background:
+    repeating-linear-gradient(to right,
+      transparent 0,
+      transparent calc(var(--xiangqi-cell) - 1px),
+      rgba(112, 64, 15, .72) calc(var(--xiangqi-cell) - 1px),
+      rgba(112, 64, 15, .72) var(--xiangqi-cell)),
+    repeating-linear-gradient(to bottom,
+      transparent 0,
+      transparent calc(var(--xiangqi-cell) - 1px),
+      rgba(112, 64, 15, .72) calc(var(--xiangqi-cell) - 1px),
+      rgba(112, 64, 15, .72) var(--xiangqi-cell));
+  pointer-events: none;
+}
+
+.xiangqi-river-gap {
+  position: absolute;
+  left: -1px;
+  top: calc(var(--xiangqi-cell) * 4 - 1px);
+  width: calc(100% + 2px);
+  height: calc(var(--xiangqi-cell) + 2px);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #e1b276;
+  border-top: 1.5px solid #70400f;
+  border-bottom: 1.5px solid #70400f;
+  color: #70400f;
+  font-size: calc(var(--xiangqi-cell) * .31);
+  font-weight: 900;
+  letter-spacing: .22em;
+}
+
+.xiangqi-palace {
+  position: absolute;
+  left: calc(var(--xiangqi-cell) * 3);
+  width: calc(var(--xiangqi-cell) * 2);
+  height: calc(var(--xiangqi-cell) * 2);
+  background:
+    linear-gradient(45deg, transparent 49.2%, #70400f 49.5%, #70400f 50.5%, transparent 50.8%),
+    linear-gradient(-45deg, transparent 49.2%, #70400f 49.5%, #70400f 50.5%, transparent 50.8%);
+}
+
+.xiangqi-palace.top {
+  top: 0;
+}
+
+.xiangqi-palace.bottom {
+  bottom: 0;
+}
+
+.xiangqi-nodes {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(9, var(--xiangqi-cell));
+  grid-template-rows: repeat(10, var(--xiangqi-cell));
+}
+
+.xiangqi-cell {
+  width: var(--xiangqi-cell);
+  height: var(--xiangqi-cell);
+  border: 0;
+  background: transparent;
+}
+
+.xiangqi-piece {
+  width: calc(var(--xiangqi-cell) * .82);
+  height: calc(var(--xiangqi-cell) * .82);
+  font-size: calc(var(--xiangqi-cell) * .43);
+}
+
+/* ============================================================
+   🪵 THEME 1: CARO 15x15 (ANCIENT ORIENTAL SANDALWOOD & GOLD)
+   ============================================================ */
+.g-arena-container.caro-theme {
+  background: linear-gradient(160deg, #180b06 0%, #2a150b 100%) !important;
+  color: #fef08a;
+  border: 2px solid #7c3a0e;
+}
+
+.g-arena-container.caro-theme .g-arena-top-bar {
+  background: linear-gradient(135deg, #2d160a, #1a0b04);
+  border-bottom: 1px solid #7c3a0e;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.g-arena-container.caro-theme .g-arena-status-strip {
+  background: linear-gradient(135deg, rgba(45, 22, 10, 0.95), rgba(26, 11, 4, 0.98));
+  border: 1.5px solid #a16207;
+  color: #fef08a;
+}
+
+.g-arena-container.caro-theme .g-match-status-text {
+  color: #fef08a;
+}
+
+.g-arena-container.caro-theme .g-player-card {
+  background: linear-gradient(135deg, rgba(30, 14, 6, 0.9), rgba(50, 25, 10, 0.95));
+  border: 1.5px solid #a16207;
+  color: #fff8dc;
+  border-radius: 14px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.g-arena-container.caro-theme .g-board-stage {
+  background: radial-gradient(circle, rgba(60, 30, 12, 0.6) 0%, rgba(20, 9, 3, 0.95) 100%);
+  border: 2px solid #7c3a0e;
+  border-radius: 20px;
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.85);
+}
+
+.g-arena-container.caro-theme .caro-board {
+  --caro-cell: clamp(18px, 3.1vh, 32px);
+  background: linear-gradient(135deg, #e4aa65 0%, #c78838 100%);
+  border: 8px solid #4a2511;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), inset 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.g-arena-container.caro-theme .caro-cell {
+  border-color: rgba(74, 37, 17, 0.45);
+  font-size: calc(var(--caro-cell) * 0.75);
+}
+
+.g-arena-container.caro-theme .caro-cell.p1 {
+  color: #dc2626;
+  text-shadow: 0 0 8px rgba(220, 38, 38, 0.6);
+}
+
+.g-arena-container.caro-theme .caro-cell.p2 {
+  color: #0284c7;
+  text-shadow: 0 0 8px rgba(2, 132, 199, 0.6);
+}
+
+
+/* ============================================================
+   帥 THEME 2: CỜ TƯỚNG (ANCIENT IMPERIAL PALACE CHESS)
+   ============================================================ */
+.g-arena-container.xiangqi-theme {
+  background: linear-gradient(160deg, #1c0505 0%, #360c0c 100%) !important;
+  color: #fef08a;
+  border: 2px solid #991b1b;
+}
+
+.g-arena-container.xiangqi-theme .g-arena-top-bar {
+  background: linear-gradient(135deg, #450f0f, #220505);
+  border-bottom: 1px solid #991b1b;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.g-arena-container.xiangqi-theme .g-arena-status-strip {
+  background: linear-gradient(135deg, rgba(69, 15, 15, 0.95), rgba(34, 5, 5, 0.98));
+  border: 1.5px solid #dc2626;
+  color: #fde047;
+}
+
+.g-arena-container.xiangqi-theme .g-match-status-text {
+  color: #fde047;
+}
+
+.g-arena-container.xiangqi-theme .g-player-card {
+  background: linear-gradient(135deg, rgba(45, 10, 10, 0.9), rgba(70, 15, 15, 0.95));
+  border: 1.5px solid #b91c1c;
+  color: #fff8dc;
+  border-radius: 14px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.g-arena-container.xiangqi-theme .g-board-stage {
+  background: radial-gradient(circle, rgba(75, 15, 15, 0.6) 0%, rgba(20, 3, 3, 0.95) 100%);
+  border: 2px solid #991b1b;
+  border-radius: 20px;
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.85);
+}
+
+.g-arena-container.xiangqi-theme .xiangqi-board-wrapper {
+  background: linear-gradient(135deg, #e6be8a 0%, #d89f50 100%);
+  border: 6px solid #5a3007;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75);
+}
+
+.g-arena-container.xiangqi-theme .xiangqi-board {
+  --xiangqi-cell: 38px;
+}
+
+.g-arena-container.xiangqi-theme .xiangqi-cell {
+  width: var(--xiangqi-cell);
+  height: var(--xiangqi-cell);
+}
+
+.g-arena-container.xiangqi-theme .xiangqi-piece {
+  width: calc(var(--xiangqi-cell) * .82);
+  height: calc(var(--xiangqi-cell) * .82);
+}
+
+
+/* ============================================================
+   🚢 THEME 3: HẢI CHIẾN (DEEP OCEAN NAVAL RADAR COMMAND)
+   ============================================================ */
+.g-arena-container.battleship-theme {
+  background: linear-gradient(160deg, #020617 0%, #07172c 50%, #0b2545 100%) !important;
+  color: #67e8f9;
+  border: 2px solid #0891b2;
+}
+
+.g-arena-container.battleship-theme .g-arena-top-bar {
+  background: linear-gradient(135deg, #0b2545, #030712);
+  border-bottom: 1px solid #0891b2;
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.25);
+}
+
+.g-arena-container.battleship-theme .g-arena-status-strip {
+  background: linear-gradient(135deg, rgba(11, 37, 69, 0.95), rgba(3, 7, 18, 0.98));
+  border: 1.5px solid #06b6d4;
+  color: #a5f3fc;
+}
+
+.g-arena-container.battleship-theme .g-match-status-text {
+  color: #67e8f9;
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.g-arena-container.battleship-theme .g-player-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(14, 116, 144, 0.35));
+  border: 1.5px solid #0891b2;
+  color: #e0f2fe;
+  border-radius: 14px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+.g-arena-container.battleship-theme .g-board-stage {
+  background: radial-gradient(circle, rgba(14, 116, 144, 0.25) 0%, rgba(3, 7, 18, 0.95) 100%);
+  border: 2px solid #06b6d4;
+  border-radius: 20px;
+  box-shadow: inset 0 0 35px rgba(6, 182, 212, 0.3), 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.g-arena-container.battleship-theme .battle-grid-wrap {
+  --cell: clamp(18px, 2.8vh, 28px);
+}
+
+.g-arena-container.battleship-theme .battle-grid {
+  border: 2px solid #0891b2;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+  background: repeating-linear-gradient(0deg, rgba(6, 182, 212, 0.06) 0px, rgba(6, 182, 212, 0.06) 1px, transparent 1px, transparent 20px);
+}
+
+.battle-reveal-note {
+  text-align: center;
+  padding: 8px 12px;
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.battle-spectator-view .battle-cell {
+  cursor: default;
+}
+
+.battle-spectator-view .battle-cell:hover {
+  background: transparent;
+}
+
+.battle-spectator-view .battle-cell.hit:hover {
+  background: rgba(239, 68, 68, 0.45);
+}
+
+.battle-spectator-view .battle-cell.miss:hover {
+  background: rgba(2, 132, 199, 0.35);
+}
+
+.battle-spectator-score {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+}
+
+.battle-spectator-score span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.g-room-type-badge.cards {
+  background: linear-gradient(135deg, #dc2626, #7f1d1d);
+  color: #fff;
+}
+
+.twentyone-room {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.twentyone-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 10px;
+}
+
+.games-shell.twentyone-room {
+  width: 100%;
+  max-width: none;
+  position: relative;
+}
+
+body.twentyone-game-active {
+  overflow: hidden;
+}
+
+body.twentyone-game-active #tGames.active {
+  position: fixed;
+  top: var(--twentyone-game-top, 123px);
+  right: 0;
+  bottom: var(--twentyone-game-bottom, 0px);
+  left: 0;
+  z-index: 150;
+  display: block;
+  overflow: hidden;
+  padding: 8px 12px;
+  background: #eef3fb;
+}
+
+body.twentyone-game-active #gamesRoot {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0;
+}
+
+body.twentyone-game-active .games-shell.twentyone-room {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.twentyone-game-active .g-arena-top-bar {
+  flex: 0 0 auto;
+}
+
+body.twentyone-game-active .twentyone-layout {
+  flex: 1;
+  min-height: 0;
+  padding-top: 7px;
+}
+
+body.twentyone-game-active .twentyone-table {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 12px 18px 14px;
+  border-width: 10px;
+  border-radius: 34px 34px 100px 100px;
+}
+
+body.twentyone-game-active .twentyone-dealer-zone {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 5px 18px 7px;
+}
+
+body.twentyone-game-active .twentyone-seats-arc {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 7px;
+}
+
+body.twentyone-game-active .twentyone-seat-card {
+  min-height: 0;
+}
+
+body.twentyone-game-active .twentyone-hand {
+  min-height: 68px;
+  padding: 3px 0;
+}
+
+body.twentyone-game-active .twentyone-controls {
+  flex: 0 0 auto;
+  margin-top: 7px;
+  padding: 7px 14px;
+}
+
+body.twentyone-game-active .twentyone-ready-help {
+  flex: 0 0 auto;
+  margin: -2px auto 3px;
+  padding: 4px 10px;
+}
+
+body.twentyone-game-active .twentyone-rules {
+  flex: 0 0 auto;
+  margin-top: 5px;
+}
+
+.twentyone-chat-toggle {
+  position: relative;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, .28);
+}
+
+.twentyone-chat-toggle span {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.twentyone-chat-toggle span[hidden] {
+  display: none;
+}
+
+.twentyone-chat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  border: 0;
+  background: rgba(2, 6, 23, .48);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+.twentyone-chat-drawer {
+  position: fixed !important;
+  top: 125px !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  z-index: 10030 !important;
+  width: min(380px, calc(100vw - 36px)) !important;
+  height: auto !important;
+  max-height: calc(100vh - 145px) !important;
+  border: 1px solid rgba(148, 163, 184, .55) !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+  box-shadow: -16px 22px 55px rgba(2, 6, 23, .35) !important;
+  transform: translateX(calc(100% + 32px)) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: transform .24s cubic-bezier(.22, .8, .3, 1), opacity .2s ease, visibility .2s ease !important;
+}
+
+.twentyone-chat-drawer.is-open {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.chat-open .twentyone-chat-backdrop {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.twentyone-chat-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.twentyone-chat-head-actions button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff1f2;
+  color: #dc2626;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ============================================================
+   🎴 LUXURY CASINO FELT TABLE (BÀN NỈ CASINO 3D CAO CẤP GIÃN RỘNG)
+   ============================================================ */
+.twentyone-table {
+  position: relative;
+  min-height: 820px;
+  padding: 30px 24px 36px;
+  border: 14px solid #3d1b09;
+  border-radius: 46px 46px 200px 200px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(52, 211, 153, 0.22), transparent 65%),
+    radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.15), transparent 50%),
+    linear-gradient(165deg, #064e3b 0%, #04392b 45%, #022c22 100%);
+  box-shadow:
+    inset 0 0 0 3px #fbbf24,
+    inset 0 0 50px rgba(0, 0, 0, 0.75),
+    0 24px 60px rgba(0, 0, 0, 0.65);
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Đường chỉ vàng dập chìm chuẩn sòng bài Las Vegas */
+.twentyone-table::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  border: 2px dashed rgba(251, 191, 36, 0.4);
+  border-radius: 36px 36px 180px 180px;
+  pointer-events: none;
+}
+
+/* Watermark luật sòng bài in mạ vàng trên nỉ */
+.twentyone-felt-watermark {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0.32;
+  color: #fef08a;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.twentyone-felt-watermark h4 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.twentyone-felt-watermark p {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+/* ============================================================
+   🤖 DEALER ZONE & CARD SHOE (NHÀ CÁI & HỘP BÀI 3D RỘNG)
+   ============================================================ */
+.twentyone-dealer-zone {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px 18px;
+  border-bottom: 1px dashed rgba(251, 191, 36, 0.3);
+  background: rgba(4, 47, 36, 0.45);
+  border-radius: 28px 28px 0 0;
+}
+
+.twentyone-dealer-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.twentyone-dealer-avatar-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.6);
+}
+
+.twentyone-dealer-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #064e3b;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+
+.twentyone-dealer-meta strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  color: #fef08a;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.twentyone-dealer-meta small {
+  display: block;
+  font-size: 13px;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+/* Hộp Rút Bài 3D (Card Shoe) Kích thước to hơn */
+.twentyone-card-shoe {
+  position: relative;
+  width: 96px;
+  height: 68px;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 2px solid #fbbf24;
+  border-radius: 14px;
+  box-shadow: -8px 10px 20px rgba(0, 0, 0, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.twentyone-card-shoe:hover {
+  transform: scale(1.05);
+}
+
+.twentyone-card-shoe::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 12px;
+  width: 32px;
+  height: 6px;
+  background: #f59e0b;
+  border-radius: 4px 4px 0 0;
+}
+
+.twentyone-card-shoe-deck {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.twentyone-card-shoe-count {
+  font-size: 10px;
+  font-weight: 900;
+  color: #fef08a;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-top: 2px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+/* Dealer Hand & Score */
+.twentyone-dealer-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.twentyone-score-badge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.85));
+  border: 1.5px solid #fbbf24;
+  color: #fef08a;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Status Banner */
+.twentyone-status-banner {
+  margin: 14px auto 10px;
+  padding: 10px 24px;
+  max-width: 680px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.9));
+  border: 1.5px solid rgba(251, 191, 36, 0.5);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 5;
+}
+
+/* ============================================================
+   🪑 5 GHẾ: NGƯỜI XEM Ở GIỮA, 4 ĐỐI THỦ XẾP XUNG QUANH
+   ============================================================ */
+.twentyone-seats-arc {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns:
+    minmax(0, .82fr) minmax(0, .82fr) minmax(300px, 1.35fr) minmax(0, .82fr) minmax(0, .82fr);
+  grid-template-rows: minmax(190px, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+  align-items: stretch;
+}
+
+.twentyone-seat-card.opponent-seat,
+.twentyone-open-seat.opponent-seat {
+  min-height: 120px;
+  padding: 7px 6px;
+  opacity: .88;
+}
+
+.twentyone-seat-card.hero-seat,
+.twentyone-open-seat.hero-seat {
+  grid-column: 3;
+  grid-row: 1;
+  min-height: 245px;
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+  border-width: 3px;
+  background: linear-gradient(160deg, rgba(15, 23, 42, .92), rgba(58, 38, 8, .9));
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, .28), 0 18px 38px rgba(0, 0, 0, .55);
+}
+
+.twentyone-seat-card.hero-seat .twentyone-avatar-container {
+  width: 58px;
+  height: 58px;
+}
+
+.twentyone-seat-card.hero-seat .turn-timer-ring-svg {
+  width: 66px;
+  height: 66px;
+}
+
+.twentyone-seat-card.hero-seat .twentyone-seat-info strong {
+  font-size: 16px;
+}
+
+.twentyone-seat-card.hero-seat .twentyone-card {
+  width: 76px;
+  height: 108px;
+}
+
+.twentyone-seat-card.hero-seat .playing-card-pips i {
+  font-size: 23px;
+}
+
+.twentyone-seat-card.opponent-seat .twentyone-avatar-container {
+  width: 32px;
+  height: 32px;
+}
+
+.twentyone-seat-card.opponent-seat .turn-timer-ring-svg {
+  width: 40px;
+  height: 40px;
+}
+
+.twentyone-seat-card.opponent-seat .twentyone-card {
+  width: 44px;
+  height: 62px;
+}
+
+.twentyone-seat-card.opponent-seat .playing-card-corner {
+  transform: scale(.82);
+}
+
+.twentyone-seat-card.opponent-seat .playing-card-corner.bottom-right {
+  transform: rotate(180deg) scale(.82);
+}
+
+.twentyone-seat-card.opponent-seat .playing-card-pips i {
+  font-size: 11px;
+}
+
+.twentyone-seat-card.opponent-seat .twentyone-hand {
+  min-height: 62px;
+  padding: 2px 0;
+}
+
+.twentyone-seat-card.opponent-seat .twentyone-seat-footer {
+  min-height: 18px;
+}
+
+.twentyone-seat-card.hero-seat .twentyone-controls {
+  z-index: 20;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin: 2px 0 3px;
+  padding: 4px 6px;
+  background: rgba(2, 44, 34, .9);
+  pointer-events: auto;
+}
+
+.twentyone-seat-card.hero-seat .twentyone-controls .btn-casino {
+  min-width: 0;
+  flex: 1 1 0;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+body.twentyone-game-active .twentyone-dealer-zone .twentyone-card {
+  width: 58px;
+  height: 82px;
+}
+
+body.twentyone-game-active .twentyone-dealer-zone .twentyone-hand {
+  min-height: 82px;
+}
+
+body.twentyone-game-active .twentyone-dealer-avatar-wrap {
+  width: 48px;
+  height: 48px;
+}
+
+body.twentyone-game-active .twentyone-dealer-avatar {
+  font-size: 25px;
+}
+
+body.twentyone-game-active .twentyone-card-shoe {
+  width: 76px;
+  height: 54px;
+}
+
+/* Chế độ một màn hình được phép co cả 5 ghế theo chiều cao khả dụng. */
+body.twentyone-game-active .twentyone-seat-card.hero-seat,
+body.twentyone-game-active .twentyone-open-seat.hero-seat,
+body.twentyone-game-active .twentyone-seat-card.opponent-seat,
+body.twentyone-game-active .twentyone-open-seat.opponent-seat {
+  min-height: 0;
+}
+
+body.twentyone-game-active .twentyone-seat-card.hero-seat {
+  min-height: 245px;
+}
+
+.twentyone-seat-card {
+  position: relative;
+  min-height: 270px;
+  padding: 12px 10px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.75) 0%, rgba(30, 41, 59, 0.8) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.twentyone-seat-card.mine {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.4), 0 12px 30px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.85) 0%, rgba(45, 30, 10, 0.85) 100%);
+}
+
+.twentyone-seat-card.turn {
+  animation: twentyOneSeatTurnGlow 1.2s infinite alternate;
+}
+
+@keyframes twentyOneSeatTurnGlow {
+  from {
+    border-color: #f59e0b;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4), 0 0 30px rgba(245, 158, 11, 0.2);
+  }
+
+  to {
+    border-color: #fef08a;
+    box-shadow: 0 0 25px rgba(254, 240, 138, 0.8), 0 0 45px rgba(245, 158, 11, 0.5);
+  }
+}
+
+/* Seat Header: Avatar & Player Meta */
+.twentyone-seat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.twentyone-avatar-container {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.twentyone-avatar-container .avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Vòng đếm giờ bao quanh Avatar */
+.twentyone-avatar-container.turn-active {
+  border-radius: 50%;
+}
+
+.turn-timer-ring-svg {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 70px;
+  height: 70px;
+  pointer-events: none;
+  transform: rotate(-90deg);
+  z-index: 10;
+}
+
+.turn-timer-ring-svg circle.bg {
+  stroke: rgba(255, 255, 255, 0.15);
+}
+
+.turn-timer-ring-svg circle.progress {
+  stroke: #fbbf24;
+  stroke-dasharray: 145;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.2s linear, stroke 0.3s;
+}
+
+.turn-timer-ring-svg.urgent circle.progress {
+  stroke: #ef4444;
+  animation: urgentRingPulse 0.5s infinite alternate;
+}
+
+@keyframes urgentRingPulse {
+  to {
+    filter: drop-shadow(0 0 10px #ef4444);
+  }
+}
+
+/* Banner đếm ngược tự động bắt đầu ván mới */
+.twentyone-auto-start-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(180, 83, 9, 0.4));
+  border: 1.5px solid #fbbf24;
+  color: #fef08a;
+  font-weight: 900;
+  font-size: 13px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.twentyone-auto-start-count {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fbbf24;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.twentyone-seat-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.twentyone-seat-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+
+.twentyone-seat-info small {
+  display: block;
+  font-size: 11px;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+.twentyone-seat-info .g-player-balance {
+  border-color: rgba(250, 204, 21, .55);
+  background: rgba(48, 33, 5, .56);
+  color: #ffe88a;
+}
+
+.twentyone-seat-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-size: 10px;
+  font-weight: 900;
+  color: #fef08a;
+}
+
+/* 🪙 Ô PHỈNH CƯỢC 3D (BETTING CHIP SPOT) */
+.twentyone-chip-spot {
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.twentyone-chip-stack {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fbbf24, #b45309);
+  border: 3px dashed #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #78350f;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.twentyone-chip-stack::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -1px;
+  width: 26px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+.twentyone-chip-value {
+  font-size: 9px;
+  font-weight: 900;
+  color: #fef08a;
+  margin-top: 2px;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* ============================================================
+   🃏 HAND CARDS & DEAL ANIMATION (LÁ BÀI & HIỆU ỨNG CHIA BÀI)
+   ============================================================ */
+.twentyone-hand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+  padding: 10px 0;
+  perspective: 1000px;
+}
+
+.twentyone-card {
+  position: relative;
+  width: 76px;
+  height: 108px;
+  margin-left: -18px;
+  padding: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f172a;
+  box-shadow: -4px 6px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+.twentyone-card:first-child {
+  margin-left: 0;
+}
+
+.twentyone-card:hover {
+  transform: translateY(-10px) scale(1.08) !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  z-index: 20 !important;
+}
+
+.playing-card-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255, 255, 255, .9), transparent 28%),
+    linear-gradient(145deg, #fffef9, #f4f1e8);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.playing-card-face.red {
+  color: #d71920;
+}
+
+.playing-card-face.black {
+  color: #111827;
+}
+
+.playing-card-corner {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  width: 20px;
+  line-height: .86;
+}
+
+.playing-card-corner b {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.playing-card-corner i {
+  font-size: 14px;
+  font-style: normal;
+}
+
+.playing-card-corner.top-left {
+  top: 5px;
+  left: 4px;
+}
+
+.playing-card-corner.bottom-right {
+  right: 4px;
+  bottom: 5px;
+  transform: rotate(180deg);
+}
+
+.playing-card-pips,
+.playing-card-face-art {
+  position: absolute;
+  inset: 13px 12px;
+}
+
+.playing-card-pips i {
+  position: absolute;
+  font-size: 20px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.playing-card-ace {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  line-height: 1;
+}
+
+.playing-card-face-art {
+  overflow: hidden;
+  border: 1px solid currentColor;
+  background:
+    linear-gradient(135deg, rgba(37, 99, 235, .16), transparent 40%),
+    linear-gradient(315deg, rgba(245, 158, 11, .22), transparent 42%),
+    #fffdf5;
+}
+
+.playing-card-face-art .face-half {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transform: translateX(-50%);
+}
+
+.playing-card-face-art .face-half.top {
+  top: 8px;
+}
+
+.playing-card-face-art .face-half.bottom {
+  bottom: 8px;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.playing-card-face-art .face-half b {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.playing-card-face-art .face-half i {
+  font-size: 14px;
+  font-style: normal;
+}
+
+.playing-card-face-art .face-rank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 900;
+  text-shadow: 0 1px #fff;
+}
+
+.playing-card-face.large .playing-card-corner {
+  width: 38px;
+}
+
+.playing-card-face.large .playing-card-corner b {
+  font-size: 32px;
+}
+
+.playing-card-face.large .playing-card-corner i {
+  font-size: 27px;
+}
+
+.playing-card-face.large .playing-card-pips,
+.playing-card-face.large .playing-card-face-art {
+  inset: 25px 24px;
+}
+
+.playing-card-face.large .playing-card-pips i {
+  font-size: 48px;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .12));
+}
+
+.playing-card-face.large .playing-card-ace {
+  font-size: 116px;
+}
+
+.playing-card-face.large .playing-card-face-art .face-half b {
+  font-size: 48px;
+}
+
+.playing-card-face.large .playing-card-face-art .face-half i {
+  font-size: 30px;
+}
+
+.playing-card-face.large .playing-card-face-art .face-rank {
+  font-size: 58px;
+}
+
+/* Khi nặn bài, cho xem chân/nút trước rồi mới hé số ở góc. */
+.squeeze-card-stage .playing-card-corner,
+.squeeze-card-stage .playing-card-face-art .face-rank {
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.squeeze-card-stage .playing-card-corner.top-left {
+  transform: scale(.75);
+}
+
+.squeeze-card-stage .playing-card-corner.bottom-right {
+  transform: rotate(180deg) scale(.75);
+}
+
+.squeeze-card-stage.rank-revealed .playing-card-corner,
+.squeeze-card-stage.rank-revealed .playing-card-face-art .face-rank {
+  opacity: 1;
+}
+
+.squeeze-card-stage.rank-revealed .playing-card-corner.top-left {
+  transform: scale(1);
+}
+
+.squeeze-card-stage.rank-revealed .playing-card-corner.bottom-right {
+  transform: rotate(180deg) scale(1);
+}
+
+.twentyone-card.red {
+  color: #dc2626;
+}
+
+.twentyone-card strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.twentyone-card>span {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.twentyone-card>b {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  font-size: 36px;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+/* Mặt sau lá bài Úp 3D */
+.twentyone-card.back {
+  display: grid;
+  place-items: center;
+  border: 3px solid #ffffff;
+  background:
+    repeating-linear-gradient(45deg, #1e3a8a, #1e3a8a 6px, #1d4ed8 6px, #1d4ed8 12px);
+  color: #fbbf24;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.twentyone-card.back span {
+  font-size: 20px;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  border: 2px solid #fbbf24;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+/* Hiệu ứng Hào quang Vàng (Gold Aura) cho Xì Bàn, Xì Dách, Ngũ Linh */
+.twentyone-card.gold-aura {
+  border-color: #fbbf24;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.8), 0 0 30px rgba(245, 158, 11, 0.6);
+  animation: goldPulse 1.5s infinite alternate;
+}
+
+@keyframes goldPulse {
+  to {
+    box-shadow: 0 0 25px rgba(251, 191, 36, 1), 0 0 45px rgba(245, 158, 11, 0.8);
+  }
+}
+
+/* 🚀 ANIMATION CHIA BÀI FLY ACCURATELY FROM CARD SHOE TO SEAT */
+.twentyone-card.deal-anim {
+  animation: flyDealFromShoe 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.15) both;
+  animation-play-state: paused;
+}
+
+.twentyone-card.deal-anim.deal-ready {
+  animation-play-state: running;
+}
+
+@keyframes flyDealFromShoe {
+  0% {
+    opacity: 0;
+    transform: translate(var(--shoe-offset-x, 0px), var(--shoe-offset-y, -200px)) scale(0.3) rotate(-25deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(calc(var(--shoe-offset-x, 0px) * 0.15), calc(var(--shoe-offset-y, -200px) * 0.15)) scale(1.08) rotate(4deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    box-shadow: -4px 6px 14px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Seat Footer & Results */
+.twentyone-seat-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 26px;
+  margin-top: 4px;
+}
+
+.twentyone-hand-label {
+  font-size: 13px;
+  font-weight: 900;
+  color: #fef08a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.twentyone-result-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.twentyone-result-badge.win {
+  background: linear-gradient(135deg, #15803d, #22c55e);
+  color: #ffffff;
+  border: 1px solid #86efac;
+  animation: winBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.twentyone-result-badge.push {
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  color: #ffffff;
+  border: 1px solid #93c5fd;
+}
+
+.twentyone-result-badge.loss {
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+  color: #ffffff;
+  border: 1px solid #fca5a5;
+}
+
+@keyframes winBounce {
+  0% {
+    transform: scale(0.5);
+  }
+
+  70% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 🪑 GHẾ TRỐNG (OPEN SEAT SPOT) */
+.twentyone-open-seat {
+  min-height: 230px;
+  border: 2.5px dashed rgba(251, 191, 36, 0.4);
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #a7f3d0;
+  transition: all 0.3s;
+}
+
+.twentyone-open-seat:hover {
+  border-color: #fbbf24;
+  background: rgba(15, 23, 42, 0.55);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+.twentyone-open-seat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1.5px dashed #fbbf24;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+/* ============================================================
+   🎛 CASINO ACTION BUTTONS (NÚT THAO TÁC CASINO 3D)
+   ============================================================ */
+.twentyone-controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 18px;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 999px;
+  border: 1.5px solid rgba(251, 191, 36, 0.3);
+}
+
+.twentyone-controls.is-processing {
+  position: relative;
+  opacity: .72;
+  pointer-events: none;
+}
+
+.twentyone-controls.is-processing::after {
+  content: "Đang xử lý…";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(7, 24, 48, .92);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.btn-casino {
+  position: relative;
+  min-width: 160px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 2px solid transparent;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.btn-casino:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.btn-casino:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-casino:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+
+.btn-casino-hit {
+  background: linear-gradient(135deg, #059669, #10b981);
+  border-color: #6ee7b7;
+  color: #ffffff;
+}
+
+.btn-casino-stand {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  border-color: #fef08a;
+  color: #ffffff;
+}
+
+.btn-casino-ready {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-color: #93c5fd;
+  color: #ffffff;
+}
+
+.twentyone-ready-help {
+  margin: -2px auto 10px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  background: rgba(4, 44, 38, .72);
+  color: rgba(255, 255, 255, .82);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.twentyone-ready-help.is-ready {
+  border-color: #55e6a5;
+  background: rgba(5, 100, 70, .82);
+  color: #ecfff6;
+  box-shadow: 0 0 16px rgba(52, 211, 153, .25);
+}
+
+.btn-casino-start {
+  background: linear-gradient(135deg, #b91c1c, #dc2626);
+  border-color: #fca5a5;
+  color: #ffffff;
+}
+
+.twentyone-rules {
+  position: relative;
+  z-index: 5;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  font-size: 12px;
+}
+
+/* Luật đã có ở màn hình giới thiệu; trong bàn 21 ưu tiên toàn bộ chiều cao cho bài. */
+.twentyone-room .twentyone-rules {
+  display: none;
+}
+
+.twentyone-rules summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #fef08a;
+}
+
+/* ============================================================
+   🔍 NẶN BÀI 3D MODAL & CARD SQUEEZE OVERLAY
+   ============================================================ */
+.squeeze-modal-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(4, 30, 24, 0.88);
+  backdrop-filter: blur(12px);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  animation: fadeInModal 0.25s ease-out;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.squeeze-modal-box {
+  position: relative;
+  width: 320px;
+  max-width: 90vw;
+  padding: 24px 20px;
+  background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+  border: 2px solid #fbbf24;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(251, 191, 36, 0.4);
+  text-align: center;
+  color: #fff;
+}
+
+.squeeze-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #fef08a;
+  margin-bottom: 4px;
+}
+
+.squeeze-desc {
+  font-size: 12px;
+  color: #a7f3d0;
+  margin-bottom: 20px;
+}
+
+/* Khung hiển thị lá bài nặn */
+.squeeze-card-stage {
+  position: relative;
+  width: 190px;
+  height: 270px;
+  margin: 0 auto 20px;
+  perspective: 1000px;
+  touch-action: none;
+}
+
+/* Lá bài bên dưới (Mặt ngửa thực sự) */
+.squeeze-card-under {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  color: #0f172a;
+  z-index: 1;
+}
+
+.squeeze-card-under.red {
+  color: #dc2626;
+}
+
+.squeeze-card-under strong {
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.squeeze-card-under span {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.squeeze-card-under b {
+  font-size: 64px;
+  align-self: flex-end;
+  line-height: 1;
+}
+
+/* Lá bài úp ở trên (Có thể vuốt kéo mở) */
+.squeeze-card-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  border: 4px solid #ffffff;
+  background: repeating-linear-gradient(45deg, #1e3a8a, #1e3a8a 10px, #1d4ed8 10px, #1d4ed8 20px);
+  color: #fbbf24;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+  cursor: grab;
+  transform-origin: top center;
+  transition: transform .32s cubic-bezier(.22, 1.35, .45, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.squeeze-card-cover.dragging {
+  transition-duration: .03s;
+}
+
+.squeeze-card-cover:active {
+  cursor: grabbing;
+}
+
+.squeeze-cover-pattern {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid #fbbf24;
+  background: rgba(15, 23, 42, 0.8);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.squeeze-hint {
+  font-size: 11px;
+  color: #fef08a;
+  margin-top: 10px;
+  font-weight: 700;
+  animation: bounceHint 1.2s infinite alternate;
+}
+
+@keyframes bounceHint {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+.squeeze-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.twentyone-card-back-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.btn-card-squeeze {
+  padding: 4px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  border: 1.5px solid #fbbf24;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn-card-squeeze:hover {
+  transform: scale(1.1);
+  background: #fbbf24;
+  color: #0f172a;
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 1100px) {
+  .twentyone-seats-arc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(125px, .72fr)) minmax(190px, 1fr);
+  }
+
+  .twentyone-seat-card.hero-seat,
+  .twentyone-open-seat.hero-seat {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .twentyone-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .twentyone-table {
+    min-height: 0;
+    padding: 16px 12px;
+    border-width: 8px;
+    border-radius: 24px;
+  }
+
+  .twentyone-seats-arc {
+    grid-template-columns: 1fr;
+  }
+
+  body.twentyone-game-active #tGames.active {
+    padding: 5px 6px;
+  }
+
+  body.twentyone-game-active .g-arena-top-bar {
+    padding: 6px 8px;
+  }
+
+  body.twentyone-game-active .twentyone-seats-arc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(82px, .7fr)) minmax(130px, 1fr);
+    gap: 5px;
+  }
+
+  body.twentyone-game-active .twentyone-seat-card.hero-seat,
+  body.twentyone-game-active .twentyone-open-seat.hero-seat {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: 100%;
+  }
+
+  body.twentyone-game-active .twentyone-seat-card {
+    padding: 6px;
+    border-radius: 13px;
+  }
+
+  body.twentyone-game-active .twentyone-seat-card.hero-seat .twentyone-avatar-container {
+    width: 54px;
+    height: 54px;
+  }
+
+  body.twentyone-game-active .twentyone-seat-card.hero-seat .turn-timer-ring-svg {
+    width: 62px;
+    height: 62px;
+  }
+
+  body.twentyone-game-active .twentyone-seat-card.hero-seat .twentyone-card {
+    width: 64px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.twentyone-chat-visible {
+    overflow: hidden;
+  }
+
+  #gamesRoot .games-shell .twentyone-chat-drawer {
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    transform: translateY(100%);
+  }
+
+  #gamesRoot .games-shell .twentyone-chat-drawer.is-open {
+    transform: translateY(0);
+  }
+
+  #gamesRoot .games-shell .g-arena-chat-head {
+    min-height: 58px;
+    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+  }
+
+  #gamesRoot .games-shell .g-arena-chat-compose {
+    padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .twentyone-chat-backdrop {
+    display: none;
+  }
+
+  .twentyone-players {
+    grid-template-columns: 1fr;
+  }
+
+  .twentyone-player,
+  .twentyone-open-seat {
+    min-height: 150px;
+  }
+
+  .twentyone-card {
+    width: 48px;
+    height: 70px;
+  }
+
+  .playing-card-corner {
+    width: 14px;
+  }
+
+  .playing-card-corner b {
+    font-size: 11px;
+  }
+
+  .playing-card-corner i {
+    font-size: 10px;
+  }
+
+  .playing-card-corner.top-left {
+    top: 3px;
+    left: 2px;
+  }
+
+  .playing-card-corner.bottom-right {
+    right: 2px;
+    bottom: 3px;
+  }
+
+  .playing-card-pips,
+  .playing-card-face-art {
+    inset: 9px 7px;
+  }
+
+  .playing-card-pips i {
+    font-size: 13px;
+  }
+
+  .playing-card-ace {
+    font-size: 30px;
+  }
+
+  .playing-card-face-art .face-half b {
+    font-size: 14px;
+  }
+
+  .playing-card-face-art .face-half i {
+    font-size: 10px;
+  }
+
+  .playing-card-face-art .face-rank {
+    font-size: 18px;
+  }
+
+  .btn-card-squeeze {
+    padding: 2px 3px;
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .twentyone-controls .btn {
+    flex: 1;
+    min-width: 125px;
+  }
+}
+
+/* ===== CHẾ ĐỘ ĐẤU MÁY ===== */
+.g-btn-ai {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 9px;
+  background: rgba(10,18,35,.72);
+  color: #fff;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.g-hero-card-foot > .g-btn-ai { margin-top:2px; }
+.g-btn-ai:hover { transform: translateY(-2px); background:#172554; box-shadow:0 8px 18px rgba(15,23,42,.25); }
+.g-btn-ai:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+.g-btn-ai-free {
+  background:linear-gradient(135deg,rgba(5,150,105,.92),rgba(13,148,136,.92));
+  border-color:rgba(167,243,208,.8);
+}
+.g-btn-ai-free:hover { background:linear-gradient(135deg,#047857,#0f766e); }
+.g-btn-ai-paid {
+  background:linear-gradient(135deg,rgba(146,64,14,.94),rgba(180,83,9,.94));
+  border-color:rgba(253,230,138,.82);
+}
+.g-btn-ai-paid:hover { background:linear-gradient(135deg,#78350f,#92400e); }
+
+.g-ai-match-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  padding:12px;
+}
+.g-ai-match-item {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 11px;
+  border:1px solid #d8e3f2;
+  border-radius:13px;
+  background:#f8fbff;
+}
+.g-ai-match-item.is-live {
+  border-color:#fca5a5;
+  background:linear-gradient(135deg,#fff7f7,#fff);
+  box-shadow:inset 3px 0 #ef4444;
+}
+.g-ai-match-item.is-win { box-shadow:inset 3px 0 #16a34a; }
+.g-ai-match-item.is-loss { box-shadow:inset 3px 0 #ef4444; }
+.g-ai-match-item.is-draw { box-shadow:inset 3px 0 #f59e0b; }
+.g-ai-match-avatar {
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:50%;
+  background:#dbeafe;
+  color:#1e3a8a;
+  font-weight:900;
+}
+.g-ai-match-avatar img { width:100%; height:100%; object-fit:cover; }
+.g-ai-match-meta { min-width:0; flex:1; }
+.g-ai-match-meta strong,.g-ai-match-meta small {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.g-ai-match-meta small { margin-top:2px; color:#64748b; font-size:11px; }
+.g-ai-match-state {
+  flex:none;
+  padding:5px 8px;
+  border-radius:999px;
+  background:#e8eef8;
+  color:#334155;
+  font-size:10px;
+  font-weight:900;
+}
+.g-ai-match-item.is-live .g-ai-match-state {
+  background:#fee2e2;
+  color:#b91c1c;
+  animation:gAiLivePulse 1.4s ease-in-out infinite;
+}
+@keyframes gAiLivePulse { 50% { opacity:.55; } }
+
+body.ai-game-active { overflow:hidden; }
+body.ai-game-active #tGames.active {
+  position:fixed;
+  inset:var(--twentyone-game-top, 123px) 0 0;
+  z-index:150;
+  display:block;
+  overflow:hidden;
+  padding:8px 12px;
+  background:#edf3fa;
+}
+body.ai-game-active #gamesRoot { width:100%; height:100%; max-width:none; padding:0; }
+.ai-game-shell { height:100%; display:flex; flex-direction:column; gap:7px; color:#eaf4ff; overflow:hidden; }
+.ai-topbar {
+  flex:0 0 auto; min-height:58px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:8px 18px; border-radius:18px; background:linear-gradient(135deg,#101936,#263b78);
+  box-shadow:0 10px 24px rgba(15,23,42,.18);
+}
+.ai-topbar>div { display:flex; align-items:center; gap:10px; }
+.ai-topbar b { font-size:17px; }
+.ai-topbar span { font-size:11px; color:#bfd2f5; }
+.ai-topbar button,.ai-result button,.ai-battle-placement button {
+  min-height:36px; padding:7px 14px; border:1px solid #b9cae7; border-radius:11px;
+  background:#fff; color:#17223c; font:inherit; font-weight:850; cursor:pointer;
+}
+.ai-wallet { padding:7px 12px; border-radius:999px; background:#fff4c2; color:#9a5a00!important; font-weight:900; }
+.ai-status {
+  flex:0 0 auto; min-height:44px; display:flex; align-items:center; justify-content:center;
+  padding:7px 14px; border:1px solid #b7d1ef; border-radius:14px; background:#fff; color:#1e3a66; font-weight:900;
+}
+.ai-main {
+  flex:1; min-height:0; display:grid; grid-template-columns:minmax(130px,.42fr) minmax(0,2fr) minmax(130px,.42fr);
+  gap:10px; align-items:center; padding:10px; border-radius:20px; background:linear-gradient(145deg,#071629,#0b3151);
+  overflow:hidden;
+}
+.ai-player {
+  min-width:0; padding:12px 7px; border:1px solid rgba(125,211,252,.45); border-radius:16px;
+  background:rgba(7,35,57,.78); text-align:center;
+}
+.ai-player b,.ai-player small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ai-player small { margin-top:4px; color:#9bd9ff; font-size:11px; }
+.ai-avatar { width:58px; height:58px; margin:0 auto 7px; display:grid; place-items:center; border-radius:50%; background:#dbeafe; font-size:30px; overflow:hidden; }
+.ai-avatar img { width:100%; height:100%; object-fit:cover; }
+.ai-avatar span { color:#164e63; font-weight:900; }
+.ai-board-stage { height:100%; min-width:0; min-height:0; display:grid; place-items:center; overflow:auto; }
+.ai-caro-board {
+  width:min(100%, calc(100vh - 245px)); aspect-ratio:1; display:grid; grid-template-columns:repeat(15,1fr);
+  border:8px solid #5c3218; border-radius:12px; background:#dca45a; box-shadow:0 12px 28px #0008;
+}
+.ai-caro-cell { min-width:0; min-height:0; padding:0; border:1px solid #8e5c2a; background:transparent; color:#ef4444; font-size:clamp(13px,2.25vw,31px); font-weight:900; line-height:1; cursor:pointer; }
+.ai-caro-cell.machine { color:#f8fafc; }
+.ai-caro-cell.last { background:#fde68a; box-shadow:inset 0 0 0 2px #f59e0b; }
+.ai-xq-board {
+  position:relative; width:min(100%, calc((100vh - 230px) * .9)); aspect-ratio:9/10;
+  display:grid; grid-template-columns:repeat(9,1fr); grid-template-rows:repeat(10,1fr);
+  padding:16px; border:9px solid #704218; border-radius:14px; background:#e3ae67;
+  box-shadow:0 14px 30px #0009; overflow:hidden;
+}
+.ai-xq-board::before {
+  content:""; position:absolute; inset:calc(16px + 2.7%) calc(16px + 5.3%);
+  background:repeating-linear-gradient(90deg,#8b5b2b 0 1px,transparent 1px 12.5%),
+             repeating-linear-gradient(0deg,#8b5b2b 0 1px,transparent 1px 11.11%);
+  pointer-events:none;
+}
+.ai-xq-river { position:absolute; z-index:1; top:calc(50% - 4.2%); left:17px; right:17px; height:8.4%; display:grid; place-items:center; background:#e3ae67; color:#75451f; font-weight:900; letter-spacing:2vw; }
+.ai-xq-cell { position:relative; z-index:2; min-width:0; min-height:0; border:0; background:transparent; cursor:pointer; }
+.ai-xq-cell span { width:clamp(25px,4.2vh,43px); height:clamp(25px,4.2vh,43px); display:grid; place-items:center; margin:auto; border:2px solid currentColor; border-radius:50%; background:#fff8df; font-size:clamp(15px,2.5vh,27px); font-weight:900; box-shadow:0 2px 5px #0006; }
+.ai-xq-cell .red { color:#dc2626; }.ai-xq-cell .black { color:#15233b; }
+.ai-xq-cell.selected { background:#fef08a99; border-radius:50%; }.ai-xq-cell.valid::after { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:#22c55e; left:50%; top:50%; transform:translate(-50%,-50%); }
+.ai-battle-dual { width:100%; height:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:center; }
+.ai-battle-dual h4 { margin:0 0 6px; text-align:center; }
+.ai-battle-grid { width:min(100%, calc((100vh - 275px))); aspect-ratio:1; display:grid; grid-template-columns:repeat(12,1fr); margin:auto; border:5px solid #075985; background:#0c7fb4; }
+.ai-battle-grid button { min-width:0; min-height:0; padding:0; border:1px solid #45b8dc; background:transparent; color:#fff; font-size:clamp(8px,1.4vw,19px); cursor:pointer; }
+.ai-battle-grid button.ship { background:#164e63; }.ai-battle-grid button.reef { background:#475569; }.ai-battle-grid button.hit { background:#ef4444; }.ai-battle-grid button.miss { background:#38bdf8; }
+.ai-battle-placement { width:100%; height:100%; display:grid; grid-template-columns:minmax(220px,.55fr) minmax(0,1fr); gap:20px; align-items:center; }
+.ai-battle-placement>div:first-child { padding:18px; border-radius:16px; background:#f0f9ff; color:#164e63; }
+.ai-battle-placement .primary { margin-left:6px; background:#0e7490; color:#fff; }
+.ai-result { position:absolute; z-index:50; inset:50% auto auto 50%; transform:translate(-50%,-50%); min-width:min(430px,90vw); padding:24px; border:3px solid #fbbf24; border-radius:22px; background:#0f172feF; color:#fff; text-align:center; box-shadow:0 20px 70px #000a; }
+.ai-result strong,.ai-result span { display:block; }.ai-result strong { font-size:28px; }.ai-result span { margin:8px 0 15px; color:#dbeafe; }.ai-result button+button { margin-left:8px; }
+
+/* Chế độ đấu máy dùng chung sân đấu và kích thước với chế độ đấu người. */
+body.ai-game-active .ai-game-shell {
+  position:relative;
+  gap:8px;
+}
+body.ai-game-active .ai-game-shell .g-arena-grid,
+body.ai-game-active .ai-game-shell .g-arena-main {
+  flex:1;
+  min-width:0;
+  min-height:0;
+}
+body.ai-game-active .ai-game-shell .g-arena-main {
+  height:100%;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+}
+body.ai-game-active .ai-game-shell .g-board-stage {
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+}
+body.ai-game-active .ai-game-shell .g-player-card {
+  width:min(1060px,100%);
+  margin-inline:auto;
+}
+body.ai-game-active .ai-game-shell .ai-avatar {
+  width:44px;
+  height:44px;
+  margin:0;
+  flex:0 0 44px;
+  font-size:24px;
+}
+body.ai-game-active .ai-game-shell .ai-player-balance {
+  display:block;
+  margin-top:3px;
+  color:#fbbf24;
+  font-size:11px;
+  font-weight:900;
+}
+body.ai-game-active .ai-game-shell .caro-board {
+  --caro-cell:clamp(24px,4.4vh,42px);
+}
+body.ai-game-active .ai-game-shell .xiangqi-board {
+  --xiangqi-cell:clamp(30px,5.2vh,50px);
+}
+body.ai-game-active .ai-game-shell .battle-grid-wrap {
+  --cell:clamp(20px,3.7vh,35px);
+}
+body.ai-game-active .ai-game-shell .battle-cell {
+  cursor:pointer;
+}
+body.ai-game-active .ai-game-shell .battle-cell:disabled {
+  cursor:default;
+}
+body.ai-game-active .ai-vector-ship {
+  display:grid;
+  place-items:center;
+  border:2px solid #67e8f9;
+  border-radius:999px;
+  background:linear-gradient(135deg,#164e63,#082f49);
+  color:#fff;
+  overflow:hidden;
+  pointer-events:none;
+}
+body.ai-game-active .ai-vector-ship span {
+  font-size:calc(var(--cell) * .62);
+  filter:drop-shadow(0 2px 2px #0008);
+}
+
+@media (max-width:760px) {
+  .g-ai-match-list { grid-template-columns:1fr; padding:8px; }
+  .g-ai-match-state { font-size:9px; padding:4px 6px; }
+  .ai-main { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto minmax(0,1fr); padding:5px; }
+  .ai-player { padding:4px; display:flex; align-items:center; gap:6px; text-align:left; }
+  .ai-player.machine { grid-column:1; grid-row:1; }.ai-player.human { grid-column:2; grid-row:1; }
+  .ai-board-stage { grid-column:1/-1; grid-row:2; }
+  .ai-avatar { width:34px; height:34px; margin:0; flex:none; font-size:20px; }
+  .ai-topbar { min-height:46px; padding:5px 8px; }.ai-topbar b { font-size:12px; }.ai-topbar>div:first-child span { display:none; }
+  .ai-battle-dual { gap:5px; }.ai-battle-placement { grid-template-columns:1fr; overflow:auto; }
+  body.ai-game-active .ai-game-shell .g-arena-title .g-arena-stake { display:none; }
+  body.ai-game-active .ai-game-shell .g-player-card { padding:5px 8px; }
+  body.ai-game-active .ai-game-shell .caro-board { --caro-cell:clamp(19px,6vw,31px); }
+  body.ai-game-active .ai-game-shell .xiangqi-board { --xiangqi-cell:clamp(25px,9vw,38px); }
+  body.ai-game-active .ai-game-shell .battle-grid-wrap { --cell:clamp(17px,6.8vw,27px); }
+}
+
+/* Màn hình laptop thấp: luôn giữ nút 21 Điểm trong vùng nhìn thấy. */
+@media (max-height: 780px) and (min-width: 761px) {
+  body.twentyone-game-active #tGames.active { padding:5px 8px; }
+  body.twentyone-game-active .g-arena-top-bar { min-height:42px; padding:5px 10px; }
+  body.twentyone-game-active .twentyone-table { padding:6px 10px 7px; border-width:7px; border-radius:25px 25px 62px 62px; }
+  body.twentyone-game-active .twentyone-dealer-zone { padding:2px 10px; }
+  body.twentyone-game-active .twentyone-dealer-avatar-wrap { width:38px; height:38px; }
+  body.twentyone-game-active .twentyone-dealer-zone .twentyone-card { width:46px; height:65px; }
+  body.twentyone-game-active .twentyone-dealer-zone .twentyone-hand { min-height:65px; }
+  body.twentyone-game-active .twentyone-seat-card.hero-seat { min-height:178px; padding:6px; }
+  body.twentyone-game-active .twentyone-seat-card.hero-seat .twentyone-card { width:54px; height:76px; }
+  body.twentyone-game-active .twentyone-seat-card.opponent-seat { padding:5px; }
+  body.twentyone-game-active .twentyone-seat-card.opponent-seat .twentyone-card { width:38px; height:54px; }
+  body.twentyone-game-active .twentyone-seat-card.opponent-seat .twentyone-hand { min-height:54px; }
+  body.twentyone-game-active .twentyone-controls { margin-top:2px; padding:3px 8px; }
+  body.twentyone-game-active .twentyone-ready-help { display:none; }
+  body.twentyone-game-active .twentyone-rules { margin-top:2px; }
+}
+
+/* ============================================================
+   ARENA STABILITY PATCH · 2026-07-29
+   Lớp cuối duy nhất kiểm soát kích thước ba sân đấu. Các luật cũ
+   phía trên vẫn giữ màu/theme nhưng không còn được phép làm tràn
+   hoặc thu bàn cờ xuống quá nhỏ.
+   ============================================================ */
+body.standard-game-active .g-arena-container .g-arena-grid,
+body.standard-game-active .g-arena-container .g-arena-main,
+body.standard-game-active .g-arena-container .g-board-stage {
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+body.standard-game-active .g-arena-container .g-board-stage {
+  contain: layout paint;
+}
+
+body.standard-game-active .caro-arena .caro-board {
+  --caro-cell: 36px;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+body.standard-game-active .xiangqi-arena .xiangqi-board {
+  --xiangqi-cell: 48px;
+}
+
+body.standard-game-active .xiangqi-arena .xiangqi-board-wrapper,
+body.standard-game-active .battleship-arena .battle-grid-wrap {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+body.standard-game-active .battleship-arena .battle-grid-wrap {
+  --cell: 38px;
+}
+
+body.standard-game-active .battleship-arena .battle-placement,
+body.standard-game-active .battleship-arena .battle-fight-wrap,
+body.standard-game-active .battleship-arena .battle-dual {
+  min-width: 0;
+  min-height: 0;
+}
+
+body.standard-game-active .g-arena-chat-messages {
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1250px), (max-height: 760px) {
+  body.standard-game-active .caro-arena .caro-board {
+    --caro-cell: 30px;
+  }
+
+  body.standard-game-active .xiangqi-arena .xiangqi-board {
+    --xiangqi-cell: 40px;
+  }
+
+  body.standard-game-active .battleship-arena .battle-grid-wrap {
+    --cell: 31px;
+  }
+}
+
+@media (max-width: 760px) {
+  body.standard-game-active #tGames.active {
+    padding: 4px !important;
+  }
+
+  body.standard-game-active .g-arena-container .g-arena-grid {
+    padding: 0 3px 4px;
+  }
+
+  body.standard-game-active .caro-arena .caro-board {
+    --caro-cell: min(30px, calc((100vw - 42px) / 15));
+  }
+
+  body.standard-game-active .xiangqi-arena .xiangqi-board {
+    --xiangqi-cell: min(40px, calc((100vw - 52px) / 9));
+  }
+
+  body.standard-game-active .battleship-arena .battle-grid-wrap {
+    --cell: min(31px, calc((100vw - 58px) / 12));
+  }
+
+  body.standard-game-active .twentyone-chat-drawer {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: 8px !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    width: calc(100vw - 16px) !important;
+    max-height: none !important;
+  }
+}
+
+/* Right Sidebar: Chat & Clocks */
+.g-arena-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-match-status-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.g-match-status-text {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1e40af;
+}
+
+.game-clock {
+  margin-bottom: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #bfdbfe;
+}
+
+.game-clock-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #244d88;
+}
+
+.game-clock-line b {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-clock-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #dce8f7;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.game-clock-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  transition: width .2s linear;
+}
+
+.game-clock.urgent {
+  border-color: #ef4444;
+  animation: gameClockPulse .65s ease-in-out infinite alternate;
+}
+
+.game-clock.urgent .game-clock-line b {
+  color: #dc2626;
+}
+
+.game-clock.urgent .game-clock-bar {
+  background: linear-gradient(90deg, #dc2626, #fb923c);
+}
+
+.game-clock.unlimited {
+  font-size: 12px;
+  color: #64748b;
+}
+
+@keyframes gameClockPulse {
+  to {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.13);
+  }
+}
+
+.game-clock.paused {
+  background: #fff7df;
+  border-color: #f5b942;
+  color: #9a5b00;
+  font-weight: 900;
+  animation: gamePauseGlow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes gamePauseGlow {
+  to {
+    box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.16);
+  }
+}
+
+.game-spectators {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #eef6ff;
+  display: grid;
+  gap: 3px;
+}
+
+.game-spectators strong {
+  font-size: 12px;
+  color: #24518a;
+}
+
+.game-spectators small {
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.g-match-status-card .games-actions .btn {
+  flex: 1;
+  font-size: 11px;
+  padding: 7px 8px;
+}
+
+.g-arena-chat {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 440px;
+}
+
+.g-arena-chat-head {
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.g-arena-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+  scrollbar-width: thin;
+  scrollbar-color: #9db6d5 #edf3fa;
+  overscroll-behavior: contain;
+}
+
+.g-arena-chat-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.g-arena-chat-messages::-webkit-scrollbar-track {
+  background: #edf3fa;
+}
+
+.g-arena-chat-messages::-webkit-scrollbar-thumb {
+  border: 2px solid #edf3fa;
+  border-radius: 999px;
+  background: #9db6d5;
+}
+
+.game-chat-message {
+  align-self: flex-start;
+  max-width: 84%;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+}
+
+.game-chat-message strong {
+  font-size: 11px;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.game-chat-message span {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 1px;
+  color: #1e293b;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.game-chat-message small {
+  font-size: 9.5px;
+  color: #94a3b8;
+  text-align: right;
+}
+
+.game-chat-message.own {
+  align-self: flex-end;
+  background: #dbeafe;
+  border-color: #bfdbfe;
+  border-radius: 14px 14px 4px 14px;
+}
+
+.g-arena-chat-compose {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.g-arena-chat-compose input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+/* VisCoin Dialog */
+.g-coin-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.g-coin-dialog-head img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.g-coin-dialog-head div {
+  display: flex;
+  flex-direction: column;
+}
+
+.g-coin-dialog-head small {
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 800;
+}
+
+.g-coin-dialog-head strong {
+  font-size: 22px;
+  color: #b45309;
+}
+
+.g-coin-note {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.g-coin-history {
+  max-height: 320px;
+  overflow: auto;
+  display: grid;
+  gap: 7px;
+}
+
+.g-coin-history-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.g-coin-history-row>span {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff7ed;
+  color: #d97706;
+  font-weight: 900;
+}
+
+.g-coin-history-row div {
+  display: flex;
+  flex-direction: column;
+}
+
+.g-coin-history-row strong {
+  font-size: 12px;
+}
+
+.g-coin-history-row small {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.g-coin-history-row b {
+  font-size: 13px;
+}
+
+.g-coin-history-row b.plus {
+  color: #16a34a;
+}
+
+.g-coin-history-row b.minus {
+  color: #dc2626;
+}
+
+/* Modal Result Overlay */
+.g-game-stats-section {
+  margin-top: 18px;
+}
+
+.g-coin-audit-section {
+  margin-top: 18px;
+}
+
+.g-coin-audit-section .g-section-header>div {
+  display: grid;
+  gap: 2px;
+}
+
+.g-coin-audit-section .g-section-header small {
+  color: #718096;
+  font-size: 10px;
+}
+
+.g-coin-audit-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.g-coin-audit-table {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: collapse;
+  color: #26364d;
+  font-size: 11px;
+}
+
+.g-coin-source-table {
+  min-width: 1680px;
+}
+
+.g-coin-source-table th:first-child,
+.g-coin-source-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+  box-shadow: 4px 0 8px rgba(45, 68, 98, .08);
+}
+
+.g-coin-source-table th:first-child {
+  z-index: 3;
+  background: #f5f8fc;
+}
+
+.g-coin-audit-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 10px;
+  border-bottom: 1px solid #cad8ea;
+  color: #60728c;
+  background: #f5f8fc;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.g-coin-audit-table th:first-child,
+.g-coin-audit-table td:first-child,
+.g-coin-audit-table.compact th:nth-child(2),
+.g-coin-audit-table.compact td:nth-child(2),
+.g-coin-audit-table.compact th:nth-child(3),
+.g-coin-audit-table.compact td:nth-child(3) {
+  text-align: left;
+}
+
+.g-coin-audit-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e7edf5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.g-coin-audit-table tbody tr {
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.g-coin-audit-table tbody tr:hover {
+  background: #f0f7ff;
+}
+
+.g-coin-audit-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.g-coin-audit-person>img,
+.g-coin-audit-person>.game-avatar {
+  width: 31px;
+  height: 31px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.g-coin-audit-person>span:last-child {
+  display: grid;
+  gap: 1px;
+  text-align: left;
+}
+
+.g-coin-audit-person small {
+  color: #8796aa;
+  font-size: 9px;
+}
+
+.g-coin-audit-table .positive,
+.g-audit-summary .positive,
+.g-audit-source-list .positive {
+  color: #168349;
+  font-weight: 800;
+}
+
+.g-coin-audit-table .negative,
+.g-audit-summary .negative,
+.g-audit-source-list .negative {
+  color: #dc2626;
+  font-weight: 800;
+}
+
+.g-audit-alert,
+.g-audit-ok {
+  display: inline-flex;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.g-audit-alert {
+  color: #a13a12;
+  background: #fff0e6;
+}
+
+.g-audit-ok {
+  color: #167347;
+  background: #e9f9f0;
+}
+
+.g-coin-audit-modal {
+  width: min(1050px, 96vw);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.g-coin-audit-modal-body {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.g-coin-audit-modal-body>.g-coin-audit-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  touch-action: pan-x pan-y;
+}
+
+.g-coin-audit-modal-body>.g-coin-audit-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.g-coin-audit-modal-body>.g-coin-audit-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #9fb0c6;
+  background-clip: padding-box;
+}
+
+.g-audit-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+}
+
+.g-audit-summary>div {
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  border: 1px solid #dce6f2;
+  border-radius: 10px;
+  background: #f8fbff;
+}
+
+.g-audit-summary small {
+  color: #7789a2;
+  font-size: 9px;
+}
+
+.g-audit-summary strong {
+  font-size: 14px;
+}
+
+.g-audit-source-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 12px 12px;
+}
+
+.g-audit-source-list>div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #f4f6fa;
+  font-size: 10px;
+}
+
+.g-audit-warning {
+  margin: 0 12px 12px;
+  padding: 8px 10px;
+  border-left: 3px solid #f59e0b;
+  border-radius: 7px;
+  color: #7a4b08;
+  background: #fff8e7;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.g-coin-audit-table.compact {
+  min-width: 760px;
+}
+
+.g-coin-audit-table.compact tbody tr {
+  cursor: default;
+}
+
+.g-audit-actor {
+  display: block;
+  margin-top: 2px;
+  color: #a13a12;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.g-audit-reference {
+  display: block;
+  max-width: 260px;
+  margin-top: 2px;
+  overflow: hidden;
+  color: #8796aa;
+  font-size: 8px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .g-audit-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .g-audit-source-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.g-coin-audit-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.g-coin-audit-controls label {
+  display: grid;
+  gap: 3px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.g-coin-audit-controls select {
+  min-width: 160px;
+  padding: 6px 9px;
+  border: 1px solid #c9d7e8;
+  border-radius: 8px;
+  color: #23446f;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media(max-width: 760px) {
+  .g-coin-audit-section .g-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .g-coin-audit-controls {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .g-audit-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .g-audit-source-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.g-view-all-btn {
+  flex: none;
+  border: 1px solid #bfd1ea;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #24559b;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.g-section-header>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.g-coin-rank-grid h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.g-game-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+}
+
+.g-game-chart-card {
+  min-width: 0;
+  border: 1px solid #dbe5f3;
+  border-radius: 14px;
+  background: #fff;
+  padding: 12px;
+}
+
+.g-game-chart-card.lucky {
+  grid-column: 1 / -1;
+  border-color: #f0c36a;
+  background: linear-gradient(135deg, #fffdf7, #fff8df);
+}
+
+.g-game-chart-card>header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.g-game-chart-card>header button {
+  border: 1px solid #bfd1ea;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #24559b;
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.g-game-chart-list {
+  display: grid;
+  gap: 9px;
+}
+
+.g-game-chart-row {
+  display: grid;
+  grid-template-columns: 22px 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.g-game-chart-row>img,
+.g-game-chart-row>.game-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.g-game-chart-rank {
+  text-align: center;
+  color: #7890ae;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.g-game-chart-main {
+  min-width: 0;
+}
+
+.g-game-chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.g-game-chart-label strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.g-game-chart-label small {
+  flex: none;
+  color: #8091aa;
+  font-size: 9px;
+}
+
+.g-game-chart-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eaf0f8;
+}
+
+.g-game-chart-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #22c55e);
+}
+
+.g-game-chart-track span.negative {
+  background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+.g-game-chart-row>b {
+  min-width: 60px;
+  text-align: right;
+  color: #168349;
+  font-size: 10px;
+}
+
+.g-game-chart-row>b.negative {
+  color: #dc2626;
+}
+
+.g-stats-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 25, 50, .58);
+  backdrop-filter: blur(5px);
+}
+
+.g-stats-modal {
+  width: min(720px, 96vw);
+  max-height: min(760px, 88vh);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(7, 24, 54, .3);
+}
+
+.g-stats-modal>header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e3eaf4;
+}
+
+.g-stats-modal>header div {
+  display: grid;
+  gap: 3px;
+}
+
+.g-stats-modal>header strong {
+  font-size: 17px;
+}
+
+.g-stats-modal>header small {
+  color: #72849e;
+}
+
+.g-stats-modal>header button {
+  border: 0;
+  border-radius: 9px;
+  background: #eef3fa;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.g-stats-modal-list {
+  overflow: auto;
+  max-height: calc(88vh - 75px);
+  padding: 14px 18px 20px;
+}
+
+.g-stats-modal-list .g-game-chart-row {
+  grid-template-columns: 28px 38px minmax(0, 1fr) 80px;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.g-stats-modal-list .g-game-chart-row>img,
+.g-stats-modal-list .g-game-chart-row>.game-avatar {
+  width: 38px;
+  height: 38px;
+}
+
+@media (max-width: 720px) {
+  .g-game-chart-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .g-game-chart-card.lucky {
+    grid-column: auto;
+  }
+
+  .g-game-chart-row {
+    grid-template-columns: 18px 28px minmax(0, 1fr) auto;
+  }
+
+  .g-game-chart-row>img,
+  .g-game-chart-row>.game-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .g-stats-modal-bg {
+    padding: 8px;
+  }
+
+  .g-stats-modal {
+    width: 100%;
+    max-height: 92vh;
+  }
+
+  .g-stats-modal-list {
+    max-height: calc(92vh - 72px);
+    padding: 10px;
+  }
+}
+
+.game-result-modal-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.game-result-card {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 100%;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  border: 2px solid #e2e8f0;
+}
+
+.game-result-card.win {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+}
+
+.game-result-icon {
+  font-size: 56px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.game-result-title {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.game-result-card.win .game-result-title {
+  color: #d97706;
+}
+
+.game-result-sub {
+  font-size: 13.5px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.game-result-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+#gameConfettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .g-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .g-room-grid {
+    grid-template-columns: 1fr;
+    max-height: 310px;
+  }
+
+  .g-arena-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .g-game-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .g-hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .xiangqi-board {
+    grid-template-columns: repeat(9, 36px);
+  }
+
+  .xiangqi-cell {
+    width: 36px;
+    height: 36px;
+  }
+
+  .xiangqi-piece {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .battle-dual {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-placement {
+    grid-template-columns: 1fr;
+  }
+
+  .g-coin-rank-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .g-hero-card-foot {
+    grid-template-columns: 1fr;
+  }
+
+  .g-hero-card-foot .g-btn-create {
+    grid-column: auto;
+  }
+
+  .g-wallet-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 900px) {
+  body.standard-game-active #tGames.active {
+    padding: 4px;
+  }
+
+  body.standard-game-active .g-arena-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 145px;
+    gap: 5px;
+  }
+
+  body.standard-game-active .g-arena-chat {
+    flex: 1 1 0;
+    height: 145px;
+    border-radius: 10px;
+  }
+
+  body.standard-game-active .g-arena-sidebar {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(180px, .42fr) minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  body.standard-game-active .g-match-status-card {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  body.standard-game-active .g-arena-chat-head {
+    padding: 5px 9px;
+  }
+
+  body.standard-game-active .g-arena-chat-compose {
+    padding: 5px;
+  }
+
+  body.standard-game-active .g-player-card {
+    min-height: 40px;
+    padding: 3px 7px;
+  }
+
+  body.standard-game-active .g-player-card img,
+  body.standard-game-active .g-player-card .game-avatar {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  body.standard-game-active .battle-dual {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  body.standard-game-active .battle-grid-wrap {
+    --cell: clamp(18px, 3.5vw, 28px);
+  }
+
+  body.standard-game-active .battle-placement {
+    grid-template-columns: minmax(180px, .8fr) auto;
+    gap: 7px;
+  }
+
+  body.standard-game-active .caro-board {
+    --caro-cell: clamp(22px, 5.4vw, 34px);
+  }
+}
+
+/* Popup "Xem tất cả": header đứng yên, phần dữ liệu tự cuộn. */
+.g-stats-modal-bg {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.g-stats-modal {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: min(760px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+}
+
+.g-stats-modal>header {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  background: #fff;
+}
+
+.g-stats-modal-list,
+.g-stats-modal-list.g-leaderboard-list {
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 720px) {
+  .g-stats-modal {
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+}
+
+/* ============================================================
+   STANDARD ARENAS V2
+   Ba game có bố cục độc lập; bàn luôn là phần tử lớn nhất màn hình.
+   ============================================================ */
+body.standard-game-active #tGames.active {
+  padding: 8px 10px !important;
+  background: #eaf0f7 !important;
+}
+
+body.standard-game-active .g-arena-container.caro-arena,
+body.standard-game-active .g-arena-container.xiangqi-arena,
+body.standard-game-active .g-arena-container.battleship-arena {
+  gap: 7px;
+  padding: 0;
+  border: 1px solid #cbd8e8;
+  border-radius: 18px;
+  background: #f6f9fd !important;
+  color: #17233a;
+  box-shadow: 0 10px 30px rgba(20, 48, 82, .13);
+}
+
+body.standard-game-active .g-arena-container .g-arena-top-bar {
+  min-height: 50px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 17px 17px 10px 10px;
+  background: linear-gradient(135deg, #10264a, #174b78);
+  box-shadow: none;
+}
+
+body.standard-game-active .g-arena-container .g-arena-status-strip {
+  min-height: 52px;
+  margin: 0 8px;
+  padding: 5px 10px;
+  border: 1px solid #cbd8e8;
+  border-radius: 11px;
+  background: #fff;
+  color: #163a66;
+  box-shadow: none;
+}
+
+body.standard-game-active .g-arena-container .g-match-status-text {
+  color: #174b78;
+  text-shadow: none;
+}
+
+body.standard-game-active .g-arena-container .g-arena-grid {
+  padding: 0 8px 8px;
+}
+
+body.standard-game-active .g-arena-container .g-arena-main {
+  display: grid !important;
+  grid-template-columns: minmax(170px, .55fr) minmax(430px, 1.8fr) minmax(170px, .55fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 12px;
+}
+
+body.standard-game-active .g-arena-container .g-player-card {
+  width: 100%;
+  max-width: 240px;
+  min-height: 150px;
+  margin: 0 auto;
+  padding: 14px 12px;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #cbd8e8;
+  border-radius: 16px;
+  background: #fff;
+  color: #17233a;
+  box-shadow: 0 8px 22px rgba(22, 58, 102, .1);
+}
+
+body.standard-game-active .g-arena-container .g-player-card:first-child {
+  grid-column: 1;
+}
+
+body.standard-game-active .g-arena-container .g-board-stage {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100% !important;
+  height: 100%;
+  padding: 4px !important;
+  overflow: hidden !important;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.standard-game-active .g-arena-container .g-player-card:last-child {
+  grid-column: 3;
+}
+
+body.standard-game-active .g-arena-container .g-player-info {
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.standard-game-active .g-arena-container .g-player-card img,
+body.standard-game-active .g-arena-container .g-player-card .game-avatar {
+  width: 54px !important;
+  height: 54px !important;
+  max-width: 54px !important;
+  max-height: 54px !important;
+}
+
+body.standard-game-active .g-arena-container .g-player-name strong {
+  color: #14213a !important;
+  font-size: 14px !important;
+  text-shadow: none !important;
+}
+
+body.standard-game-active .g-arena-container .g-player-name small {
+  color: #64748b !important;
+  text-shadow: none !important;
+}
+
+body.standard-game-active .g-arena-container .g-player-symbol-badge {
+  margin-top: 8px;
+  box-shadow: none !important;
+}
+
+/* Caro: nền sáng, mắt lưới lớn, quân X/O tương phản. */
+body.standard-game-active .caro-arena {
+  --arena-accent: #2563eb;
+}
+
+body.standard-game-active .caro-arena .g-arena-top-bar {
+  background: linear-gradient(135deg, #183b72, #2563a8);
+}
+
+body.standard-game-active .caro-arena .g-board-stage {
+  background: radial-gradient(circle at 50% 45%, #f8fbff 0%, #e9f1fb 75%);
+  border: 1px solid #d4e0ef;
+}
+
+body.standard-game-active .caro-arena .caro-board {
+  --caro-cell: 34px;
+  padding: 5px;
+  border: 6px solid #996128;
+  border-radius: 12px;
+  background: #eac27d;
+  box-shadow: 0 12px 24px rgba(73, 46, 19, .2);
+}
+
+body.standard-game-active .caro-arena .caro-cell {
+  border-color: rgba(93, 58, 23, .48);
+  font-size: calc(var(--caro-cell) * .78);
+}
+
+body.standard-game-active .caro-arena .caro-cell:not(.p2) {
+  color: #1557b0;
+}
+
+body.standard-game-active .caro-arena .caro-cell.p2 {
+  color: #dc2626;
+}
+
+/* Cờ Tướng: bàn gỗ sáng, quân lớn; toàn bộ 9x10 giao điểm nằm trọn màn hình. */
+body.standard-game-active .xiangqi-arena .g-arena-top-bar {
+  background: linear-gradient(135deg, #7f1d1d, #b3342b);
+}
+
+body.standard-game-active .xiangqi-arena .g-board-stage {
+  background: radial-gradient(circle, #fffaf0, #f3e5cc);
+  border: 1px solid #ead5af;
+}
+
+body.standard-game-active .xiangqi-arena .xiangqi-board-wrapper {
+  padding: 7px;
+  border: 7px solid #75431b;
+  border-radius: 13px;
+  background: #d99c52;
+  box-shadow: 0 14px 28px rgba(90, 48, 14, .24);
+}
+
+body.standard-game-active .xiangqi-arena .xiangqi-board {
+  --xiangqi-cell: 46px;
+  background: #efc98e;
+}
+
+body.standard-game-active .xiangqi-arena .xiangqi-line-layer {
+  background-color: #efc98e;
+}
+
+body.standard-game-active .xiangqi-arena .xiangqi-river-gap {
+  background: #efc98e;
+}
+
+body.standard-game-active .xiangqi-arena .xiangqi-piece {
+  width: calc(var(--xiangqi-cell) * .86);
+  height: calc(var(--xiangqi-cell) * .86);
+  font-size: calc(var(--xiangqi-cell) * .45);
+}
+
+/* Hải Chiến: một trung tâm điều khiển riêng, không dùng layout của bàn cờ. */
+body.standard-game-active .battleship-arena {
+  background: linear-gradient(145deg, #ecf8ff, #dff2fb) !important;
+  border-color: #7fc8e8;
+}
+
+body.standard-game-active .battleship-arena .g-arena-top-bar {
+  background: linear-gradient(135deg, #06365f, #087da8);
+}
+
+body.standard-game-active .battleship-arena .g-arena-status-strip {
+  border-color: #a8d7e9;
+  background: #f8fdff;
+}
+
+body.standard-game-active .battleship-arena .g-match-status-text {
+  color: #08779c;
+}
+
+body.standard-game-active .battleship-arena .g-board-stage {
+  padding: 8px !important;
+  border: 1px solid #a8d7e9;
+  background: linear-gradient(145deg, #f8fdff, #dff4fb);
+}
+
+body.standard-game-active .battleship-arena .g-player-card {
+  border-color: #a8d7e9;
+  background: #fafdff;
+}
+
+body.standard-game-active .battleship-arena .battle-placement {
+  width: 100%;
+  height: 100%;
+  grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+body.standard-game-active .battleship-arena .battle-tools {
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 11px;
+  gap: 8px;
+  border-color: #7fc8e8;
+  background: rgba(255, 255, 255, .96);
+}
+
+body.standard-game-active .battleship-arena .battle-fleet-picker {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+body.standard-game-active .battleship-arena .battle-fleet-picker button {
+  min-width: 0;
+  min-height: 76px;
+  padding: 6px;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.standard-game-active .battleship-arena .battle-fleet-picker .ship-vector-svg {
+  width: auto !important;
+  height: 46px !important;
+  max-width: 118px;
+  flex: 0 0 auto;
+}
+
+body.standard-game-active .battleship-arena .battle-tools .games-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.standard-game-active .battleship-arena .battle-grid-wrap {
+  --cell: 36px;
+  border-color: #075985;
+  box-shadow: 0 12px 28px rgba(3, 70, 103, .2);
+}
+
+body.standard-game-active .battleship-arena .battle-fight-wrap {
+  height: 100%;
+  min-height: 0;
+  align-content: start;
+  overflow: hidden;
+}
+
+body.standard-game-active .battleship-arena .battle-dual {
+  height: auto;
+  min-height: 0;
+  align-items: start;
+  gap: 14px;
+}
+
+body.standard-game-active .battleship-arena .battle-dual>div {
+  min-width: 0;
+  min-height: 0;
+}
+
+body.standard-game-active .battleship-arena .battle-dual h4 {
+  margin-bottom: 8px;
+  color: #075985;
+}
+
+@media (max-width: 1050px) {
+  body.standard-game-active .g-arena-container .g-arena-main {
+    grid-template-columns: minmax(125px, .42fr) minmax(360px, 1.7fr) minmax(125px, .42fr) !important;
+    gap: 7px;
+  }
+
+  body.standard-game-active .g-arena-container .g-player-card {
+    min-height: 112px;
+    padding: 8px 6px;
+  }
+
+  body.standard-game-active .g-arena-container .g-player-card img,
+  body.standard-game-active .g-arena-container .g-player-card .game-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-placement {
+    grid-template-columns: minmax(240px, 285px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  body.standard-game-active .g-arena-container .g-arena-top-bar {
+    min-height: 42px;
+    padding: 5px 7px;
+  }
+
+  body.standard-game-active .g-arena-container .g-arena-status-strip {
+    min-height: 44px;
+    margin: 0 4px;
+  }
+
+  body.standard-game-active .g-arena-container .g-arena-main {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 4px;
+  }
+
+  body.standard-game-active .g-arena-container .g-player-card {
+    width: 100%;
+    max-width: none;
+    min-height: 42px;
+    padding: 3px 6px;
+    flex-direction: row;
+    text-align: left;
+  }
+
+  body.standard-game-active .g-arena-container .g-player-card:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body.standard-game-active .g-arena-container .g-player-card:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body.standard-game-active .g-arena-container .g-board-stage {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  body.standard-game-active .g-arena-container .g-player-info {
+    flex-direction: row;
+  }
+
+  body.standard-game-active .g-arena-container .g-player-symbol-badge {
+    display: none;
+  }
+
+  body.standard-game-active .battleship-arena .battle-placement {
+    grid-template-columns: 1fr;
+    align-content: start;
+    overflow-y: auto;
+  }
+
+  body.standard-game-active .battleship-arena .battle-fleet-picker button {
+    min-height: 54px;
+  }
+
+  body.standard-game-active .battleship-arena .battle-fleet-picker .ship-vector-svg {
+    height: 30px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .g-online-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .g-online-users {
+    width: 100%;
+  }
+
+  body.standard-game-active .g-arena-title {
+    font-size: 11px;
+  }
+
+  body.standard-game-active .g-arena-actions {
+    gap: 4px;
+  }
+
+  body.standard-game-active .g-arena-actions .btn,
+  body.standard-game-active .g-arena-actions .sound-toggle-btn {
+    padding: 4px 6px !important;
+    font-size: 9px !important;
+  }
+
+  body.standard-game-active .g-player-symbol-badge {
+    display: none;
+  }
+
+  body.standard-game-active .battle-placement {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE & UX OPTIMIZATIONS (Max Width 768px & 480px)
+   Chỉ áp dụng cho giao diện di động, giữ nguyên 100% giao diện PC.
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Sảnh Giải Trí & Ví VisCoin */
+  #tGames.panel {
+    padding: 6px 8px !important;
+  }
+  .g-hero-banner {
+    padding: 12px !important;
+    gap: 10px !important;
+    border-radius: 16px !important;
+  }
+  .g-wallet-pill {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 12px;
+  }
+  /* Sảnh Chọn Game - Carousel lướt ngang swappable trên Mobile */
+  .g-game-selector {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 12px !important;
+    padding: 6px 4px 14px 4px !important;
+    margin-bottom: 16px !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    touch-action: pan-x pan-y !important;
+    cursor: grab;
+  }
+
+  .g-game-selector.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none !important;
+    user-select: none;
+  }
+
+  .g-main-grid,
+  .g-left-col,
+  #gamesRoot,
+  #gamesRoot > .games-shell {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .g-game-selector::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .g-game-selector::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 99px;
+  }
+
+  .g-game-selector > .g-hero-card,
+  .g-game-selector > #pokerLobbyMount {
+    flex: 0 0 85vw !important;
+    max-width: 320px !important;
+    min-width: 270px !important;
+    scroll-snap-align: center !important;
+    grid-column: auto !important;
+    margin: 0 !important;
+    order: -1 !important;
+  }
+
+  /* Keep an empty async mount from occupying a blank carousel page. */
+  .g-game-selector > #pokerLobbyMount:empty {
+    display: none !important;
+  }
+
+  .g-game-selector > #pokerLobbyMount .poker-lobby-card {
+    grid-column: auto !important;
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .g-hero-card {
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+    min-height: 250px !important;
+    box-sizing: border-box !important;
+  }
+
+  .g-hero-card-foot {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+
+  .g-hero-card-foot .g-btn-create,
+  .g-hero-card-foot .g-btn-ai {
+    grid-column: 1 / -1 !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .g-hero-card-foot select {
+    min-height: 36px !important;
+    font-size: 11px !important;
+    padding: 4px 6px !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+
+  .g-room-grid {
+    grid-template-columns: 1fr !important;
+    max-height: none !important;
+  }
+  .g-room-card {
+    padding: 10px 12px !important;
+  }
+  .g-room-card button {
+    min-height: 40px !important;
+    font-size: 13px !important;
+  }
+
+  /* 21 Điểm (Blackjack) - Mobile Layout */
+  body.twentyone-game-active #tGames.active {
+    padding: 4px !important;
+  }
+  body.twentyone-game-active .twentyone-table {
+    padding: 10px 6px !important;
+    border-width: 5px !important;
+    border-radius: 20px !important;
+  }
+  body.twentyone-game-active .twentyone-dealer-zone {
+    padding: 4px 8px !important;
+    min-height: 50px !important;
+  }
+  body.twentyone-game-active .twentyone-dealer-avatar-wrap {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  body.twentyone-game-active .twentyone-dealer-zone .twentyone-card {
+    width: 44px !important;
+    height: 62px !important;
+  }
+  body.twentyone-game-active .twentyone-seats-arc {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto auto minmax(130px, 1fr) !important;
+    gap: 6px !important;
+  }
+  body.twentyone-game-active .twentyone-seat-card.hero-seat {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    padding: 8px 10px !important;
+    min-height: 130px !important;
+  }
+  body.twentyone-game-active .twentyone-seat-card.hero-seat .twentyone-card {
+    width: clamp(44px, 13vw, 60px) !important;
+    height: clamp(62px, 18vw, 84px) !important;
+  }
+  body.twentyone-game-active .twentyone-seat-card.opponent-seat .twentyone-card {
+    width: 36px !important;
+    height: 50px !important;
+  }
+  body.twentyone-game-active .twentyone-controls {
+    position: sticky !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    z-index: 760 !important;
+    margin-top: 6px !important;
+    padding: 8px 10px !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.5) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+  body.twentyone-game-active .twentyone-controls .btn {
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    flex: 1 1 auto !important;
+  }
+
+  /* Standard Arenas (Cờ Tướng, Cờ Caro, Hải Chiến) */
+  body.standard-game-active .g-arena-container .g-arena-top-bar {
+    min-height: 42px !important;
+    padding: 4px 8px !important;
+  }
+  body.standard-game-active .g-arena-container .g-arena-status-strip {
+    min-height: 38px !important;
+    margin: 0 4px !important;
+    padding: 4px 8px !important;
+  }
+  body.standard-game-active .g-arena-container .g-arena-main {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+  body.standard-game-active .g-arena-container .g-player-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 40px !important;
+    padding: 4px 8px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-radius: 10px !important;
+  }
+  body.standard-game-active .g-arena-container .g-player-card img,
+  body.standard-game-active .g-arena-container .g-player-card .game-avatar {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  body.standard-game-active .g-arena-container .g-board-stage {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 4px !important;
+  }
+
+  /* Cờ Tướng responsive cell */
+  body.standard-game-active .xiangqi-arena .xiangqi-board {
+    --xiangqi-cell: min(44px, calc((100vw - 20px) / 9)) !important;
+  }
+
+  /* Cờ Caro responsive cell */
+  body.standard-game-active .caro-arena .caro-board {
+    --caro-cell: min(28px, calc((100vw - 20px) / 15)) !important;
+    touch-action: manipulation;
+  }
+
+  /* Hải Chiến responsive cell & dual layout */
+  body.standard-game-active .battleship-arena .battle-grid-wrap {
+    --cell: min(30px, calc((100vw - 36px) / 12)) !important;
+  }
+  body.standard-game-active .battleship-arena .battle-dual {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    overflow-y: auto !important;
+    max-height: calc(100dvh - 180px) !important;
+  }
+  body.standard-game-active .battleship-arena .battle-placement {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* Modals & Popups on Mobile */
+  .g-stats-modal {
+    width: 100% !important;
+    height: calc(100dvh - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+    border-radius: 16px !important;
+  }
+  .game-result-card {
+    max-width: calc(100vw - 24px) !important;
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Mobile V7: Battleship never participates in the desktop arena grid. */
+@media (max-width: 768px) {
+  body.standard-game-active .battleship-arena .g-arena-main,
+  body.ai-game-active .ai-battleship .g-arena-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .battleship-arena .g-player-card,
+  body.ai-game-active .ai-battleship .g-player-card {
+    flex: none !important;
+    width: 100% !important;
+    min-height: 64px !important;
+  }
+
+  body.standard-game-active .battleship-arena .g-board-stage,
+  body.ai-game-active .ai-battleship .g-board-stage {
+    position: static !important;
+    flex: none !important;
+    display: block !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: calc(min(324px, calc(100vw - 40px)) + 280px) !important;
+    contain: none !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-placement,
+  body.ai-game-active .ai-battleship .battle-placement {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+/* Mobile interaction safety: game screens own the bottom edge. */
+@media (max-width: 768px) {
+  body.standard-game-active .tabs,
+  body.twentyone-game-active .tabs,
+  body.ai-game-active .tabs,
+  body.lucky-table-active .tabs,
+  body.poker-game-active .tabs {
+    display: none !important;
+  }
+
+  body.standard-game-active .main,
+  body.twentyone-game-active .main,
+  body.ai-game-active .main,
+  body.lucky-table-active .main,
+  body.poker-game-active .main {
+    padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  }
+
+  body.standard-game-active,
+  body.twentyone-game-active,
+  body.ai-game-active,
+  body.lucky-table-active,
+  body.poker-game-active {
+    min-height: 100dvh;
+  }
+
+  /* Xiangqi/Battleship are taller than Caro on phones. Let their arena scroll
+     vertically instead of centering an oversized board inside a clipped stage. */
+  body.standard-game-active #tGames.active:has(.xiangqi-arena),
+  body.standard-game-active #tGames.active:has(.battleship-arena),
+  body.ai-game-active #tGames.active:has(.ai-xiangqi),
+  body.ai-game-active #tGames.active:has(.ai-battleship) {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.standard-game-active .xiangqi-arena,
+  body.standard-game-active .battleship-arena,
+  body.ai-game-active .ai-xiangqi,
+  body.ai-game-active .ai-battleship {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .xiangqi-arena .g-arena-grid,
+  body.standard-game-active .battleship-arena .g-arena-grid,
+  body.standard-game-active .xiangqi-arena .g-arena-main,
+  body.standard-game-active .battleship-arena .g-arena-main,
+  body.ai-game-active .ai-xiangqi .g-arena-grid,
+  body.ai-game-active .ai-battleship .g-arena-grid,
+  body.ai-game-active .ai-xiangqi .g-arena-main,
+  body.ai-game-active .ai-battleship .g-arena-main {
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .xiangqi-arena .g-board-stage,
+  body.standard-game-active .battleship-arena .g-board-stage,
+  body.ai-game-active .ai-xiangqi .g-board-stage,
+  body.ai-game-active .ai-battleship .g-board-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    align-items: flex-start !important;
+  }
+
+  body.ai-game-active .ai-xiangqi .xiangqi-board-wrapper {
+    margin-inline: auto;
+  }
+
+  body.ai-game-active .ai-battleship .battle-placement {
+    height: auto !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    overflow: visible !important;
+  }
+
+  body.ai-game-active .ai-battleship .battle-tools {
+    order: 0;
+    width: 100%;
+    position: static;
+  }
+
+  body.ai-game-active .ai-battleship .battle-grid-wrap {
+    order: 1;
+    margin-inline: auto;
+    --cell: min(27px, calc((100vw - 36px) / 12)) !important;
+  }
+
+  body.ai-game-active .ai-battleship .battle-dual {
+    height: auto !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: visible !important;
+  }
+
+  /* 21 points: never hide the hero hand or ready/action controls on short phones. */
+  body.twentyone-game-active #tGames.active {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.twentyone-game-active #gamesRoot,
+  body.twentyone-game-active .twentyone-room,
+  body.twentyone-game-active .twentyone-layout,
+  body.twentyone-game-active .twentyone-table {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.twentyone-game-active .twentyone-controls {
+    position: relative !important;
+    bottom: auto !important;
+    margin-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Mobile games use normal document flow. Safari collapses minmax(0, 1fr)
+     when every ancestor has height:auto, so all gameplay rows are intrinsic. */
+  body.standard-game-active,
+  body.ai-game-active,
+  body.twentyone-game-active {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+  }
+
+  body.standard-game-active #tGames.active,
+  body.ai-game-active #tGames.active,
+  body.twentyone-game-active #tGames.active {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 6px !important;
+  }
+
+  body.standard-game-active #gamesRoot,
+  body.ai-game-active #gamesRoot,
+  body.twentyone-game-active #gamesRoot,
+  body.standard-game-active .g-arena-container,
+  body.ai-game-active .ai-game-shell {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .g-arena-container .g-arena-grid,
+  body.ai-game-active .ai-game-shell .g-arena-grid,
+  body.standard-game-active .g-arena-container .g-arena-main,
+  body.ai-game-active .ai-game-shell .g-arena-main {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .g-arena-container .g-arena-main,
+  body.ai-game-active .ai-game-shell .g-arena-main {
+    grid-template-rows: auto auto auto !important;
+  }
+
+  body.standard-game-active .g-arena-container .g-board-stage,
+  body.ai-game-active .ai-game-shell .g-board-stage {
+    height: auto !important;
+    min-height: 120px !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    place-items: start center !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.standard-game-active .xiangqi-arena .g-board-stage,
+  body.ai-game-active .ai-xiangqi .g-board-stage {
+    min-height: min(452px, calc((100vw - 44px) * 10 / 9 + 30px)) !important;
+  }
+
+  body.standard-game-active .xiangqi-arena .xiangqi-board,
+  body.ai-game-active .ai-xiangqi .xiangqi-board {
+    --xiangqi-cell: min(38px, calc((100vw - 44px) / 9)) !important;
+  }
+
+  body.standard-game-active .battleship-arena .g-board-stage,
+  body.ai-game-active .ai-battleship .g-board-stage {
+    min-height: 0 !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-placement,
+  body.ai-game-active .ai-battleship .battle-placement,
+  body.standard-game-active .battleship-arena .battle-fight-wrap,
+  body.ai-game-active .ai-battleship .battle-fight-wrap {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-grid-wrap,
+  body.ai-game-active .ai-battleship .battle-grid-wrap {
+    flex: none !important;
+    margin-inline: auto !important;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  body.standard-game-active .g-arena-container .g-arena-main,
+  body.ai-game-active .ai-game-shell .g-arena-main {
+    grid-template-columns: minmax(120px, .45fr) minmax(360px, 1.7fr) minmax(120px, .45fr) !important;
+    grid-template-rows: auto !important;
+    min-width: 650px !important;
+  }
+
+  body.standard-game-active .g-arena-container .g-arena-grid,
+  body.ai-game-active .ai-game-shell .g-arena-grid {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Mobile V6: prefer a simple document flow over compressed desktop grids. */
+@media (max-width: 768px) {
+  .g-game-selector {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    gap: 12px !important;
+    padding-inline: 0 !important;
+  }
+
+  .g-game-selector > .g-hero-card,
+  .g-game-selector > #pokerLobbyMount {
+    order: initial !important;
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: none !important;
+    margin: 0 !important;
+  }
+
+  .g-game-selector > .g-hero-card {
+    display: flex !important;
+  }
+
+  .g-game-selector > #pokerLobbyMount:empty {
+    display: none !important;
+  }
+
+  body.standard-game-active .battleship-arena .g-board-stage,
+  body.ai-game-active .ai-battleship .g-board-stage {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 1px !important;
+    padding: 4px !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-placement,
+  body.ai-game-active .ai-battleship .battle-placement {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 1px !important;
+    gap: 12px !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-tools,
+  body.ai-game-active .ai-battleship .battle-tools {
+    display: grid !important;
+    order: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-grid-wrap,
+  body.ai-game-active .ai-battleship .battle-grid-wrap {
+    display: block !important;
+    order: 2 !important;
+    width: calc(var(--cell) * 12) !important;
+    height: calc(var(--cell) * 12) !important;
+    min-width: calc(var(--cell) * 12) !important;
+    min-height: calc(var(--cell) * 12) !important;
+    --cell: min(27px, calc((100vw - 40px) / 12)) !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-fight-wrap,
+  body.ai-game-active .ai-battleship .battle-fight-wrap {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-dual,
+  body.ai-game-active .ai-battleship .battle-dual {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 16px !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body.twentyone-game-active .twentyone-controls .btn {
+    font-size: 11.5px !important;
+    padding: 8px 8px !important;
+    min-height: 40px !important;
+  }
+  body.standard-game-active .g-arena-container .g-arena-top-bar h3 {
+    font-size: 13px !important;
+  }
+}
+
+/* Mobile V8: final cascade guard for Safari's intrinsic grid sizing. */
+@media (max-width: 768px) {
+  body.standard-game-active .battleship-arena .g-arena-grid,
+  body.ai-game-active .ai-battleship .g-arena-grid,
+  body.standard-game-active .battleship-arena .g-arena-main,
+  body.ai-game-active .ai-battleship .g-arena-main,
+  body.standard-game-active .battleship-arena .g-board-stage,
+  body.ai-game-active .ai-battleship .g-board-stage {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.standard-game-active .battleship-arena .g-arena-main,
+  body.ai-game-active .ai-battleship .g-arena-main {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  body.standard-game-active .battleship-arena .g-board-stage,
+  body.ai-game-active .ai-battleship .g-board-stage {
+    display: block !important;
+    flex: 0 0 auto !important;
+    min-height: calc(min(324px, calc(100vw - 40px)) + 300px) !important;
+    contain: none !important;
+  }
+
+  body.standard-game-active .battleship-arena .battle-placement,
+  body.ai-game-active .ai-battleship .battle-placement {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: calc(min(324px, calc(100vw - 40px)) + 270px) !important;
+    overflow: visible !important;
+  }
+}

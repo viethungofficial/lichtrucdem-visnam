@@ -1,0 +1,1431 @@
+/* ===== GAME CHỌN TEAM HỖ TRỢ (BẦU CUA SẢN PHẨM NATURAL SCROLLING WIDESCREEN) ===== */
+body.lucky-table-active {
+  overflow-y: auto !important;
+  height: auto !important;
+}
+
+@media (max-width: 768px) {
+  body.lucky-table-active #tGames.active,
+  body.lucky-table-active #gamesRoot,
+  body.lucky-table-active .lucky-shell,
+  body.lucky-table-active .lucky-layout {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
+
+  body.lucky-table-active #tGames.active {
+    position: relative !important;
+    inset: auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.lucky-table-active .lucky-shell {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+.lucky-table-active #gamesRoot {
+  padding: 12px 16px;
+  background: radial-gradient(circle at 50% 20%, #4a0505 0%, #200202 60%, #0d0101 100%);
+  min-height: 100dvh;
+  height: auto;
+  box-sizing: border-box;
+}
+
+.lucky-shell {
+  --lucky-red: #9e1b1b;
+  --lucky-red-dark: #630c0c;
+  --lucky-gold: #ffd700;
+  --lucky-gold-dark: #c89504;
+  --lucky-gold-light: #fff3a1;
+  --lucky-green: #14b866;
+  max-width: 1800px;
+  margin: auto;
+  color: #fff;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 24px);
+  height: auto;
+  box-sizing: border-box;
+  padding-bottom: 20px;
+}
+
+/* LOBBY CARD FIX FOR SẢNH GAME (MÀU VÀNG HOÀNG GIA) */
+.g-hero-card.lucky {
+  background: linear-gradient(145deg, #b86e00 0%, #e68a17 50%, #f5a623 100%) !important;
+  border: 2px solid #ffe066 !important;
+  box-shadow: 0 10px 25px rgba(184, 110, 0, 0.4) !important;
+  color: #ffffff !important;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif !important;
+}
+
+.g-hero-card.lucky h3,
+.g-hero-card.lucky p,
+.g-hero-card.lucky span,
+.g-hero-card.lucky .g-game-card-balance {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.g-hero-card.lucky .g-hero-card-tag {
+  background: rgba(0, 0, 0, 0.25) !important;
+  color: #fff3a1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.g-hero-card.lucky .game-time-select,
+.g-hero-card.lucky .game-stake-select {
+  display: grid !important;
+  place-items: center !important;
+  height: 38px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #4a1500 !important;
+  font-weight: 900 !important;
+  font-size: 13px !important;
+  border: 1.5px solid #d49f07 !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15) !important;
+  font-family: inherit !important;
+}
+
+.g-game-logo.lucky-logo {
+  display: block !important;
+  position: relative !important;
+  width: 82px !important;
+  height: 82px !important;
+  padding: 0 !important;
+  border: 3px solid #fff0a3 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 28%, #fff8ca 0 8%, #f8c943 9% 42%, #c87608 43% 72%, #7b2107 73%) !important;
+  box-shadow: 0 7px 17px rgba(65,35,0,.42), inset 0 0 0 3px rgba(255,255,255,.45) !important;
+  margin: 4px 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+.lucky-logo-bowl {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
+  height: 25px;
+  border-radius: 5px 5px 25px 25px;
+  background: linear-gradient(#9b260b 0 22%, #f0a41b 24% 42%, #8b1c09 45%);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.4), 0 4px 6px rgba(66,20,0,.35);
+}
+
+.lucky-logo-dice {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 5px);
+  place-content: space-around;
+  width: 25px;
+  height: 25px;
+  padding: 4px;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  background: #dc2626;
+  box-shadow: 0 4px 7px rgba(67,19,0,.35);
+}
+
+.lucky-logo-dice i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff5c2;
+}
+
+.lucky-logo-dice-one {
+  top: 14px;
+  left: 14px;
+  transform: rotate(-13deg);
+}
+
+.lucky-logo-dice-two {
+  top: 12px;
+  right: 13px;
+  background: #2563a8;
+  transform: rotate(12deg);
+}
+
+.lucky-logo > b {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  color: #fff8c7 !important;
+  font: 1000 7px/1 "Be Vietnam Pro", sans-serif !important;
+  letter-spacing: .5px;
+  text-shadow: 0 1px 2px #451200 !important;
+}
+
+.g-hero-card.lucky h3 {
+  margin: 2px 0 !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+}
+
+.lucky-lobby-history,
+.lucky-table-recent {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 7px;
+  padding: 6px 7px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 10px;
+  background: rgba(72,27,0,.24);
+}
+
+.lucky-table-recent {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  margin: 9px 0 0;
+  padding: 8px 10px;
+  border-color: rgba(255,215,0,.42);
+  background: rgba(64,5,5,.72);
+}
+
+.lucky-table-recent > strong {
+  color: #fff3a1;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.lucky-table-recent .lucky-lobby-history-list {
+  max-width: 390px;
+}
+
+.lucky-lobby-history > small {
+  color: #fff3c4 !important;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .35px;
+  text-transform: uppercase;
+  text-shadow: none !important;
+}
+
+.lucky-lobby-history-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lucky-lobby-history-list > i {
+  grid-column: 1 / -1;
+  color: rgba(255,255,255,.78);
+  font-size: 9px;
+  font-style: normal;
+  text-align: center;
+}
+
+.lucky-lobby-round {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  height: 27px;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.94);
+  text-shadow: none !important;
+}
+
+.lucky-lobby-round b {
+  display: none;
+}
+
+.lucky-lobby-round img {
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 0;
+  border: 0 !important;
+  border-radius: 5px;
+  object-fit: contain;
+  background: #fff8df;
+}
+
+/* TOPBAR */
+.lucky-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  border-radius: 16px 16px 0 0;
+  color: #fff;
+  background: linear-gradient(135deg, #7a0c0c 0%, #a31919 50%, #5e0808 100%);
+  border: 2px solid var(--lucky-gold-dark);
+  border-bottom: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.lucky-topbar small {
+  font-weight: 900;
+  color: var(--lucky-gold-light);
+  letter-spacing: 1px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.lucky-topbar h2 {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.lucky-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lucky-chat-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--lucky-gold);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f4a019 0%, #d46b00 100%);
+  color: #fff;
+  font-weight: 900;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(212, 107, 0, 0.4);
+  transition: all 0.18s ease;
+}
+
+.lucky-chat-toggle-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.lucky-chat-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #e53935;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 1000;
+}
+
+.lucky-wallet {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  font-weight: 800;
+  color: var(--lucky-gold-light);
+  font-size: 14px;
+}
+
+.lucky-wallet b {
+  color: #fff;
+}
+
+/* WIDESCREEN MAIN CONTENT AREA (NATURAL SCROLLING GRID) */
+.lucky-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.lucky-content-grid.chat-collapsed {
+  grid-template-columns: 1fr;
+}
+
+/* BOARD MAIN CONTAINER */
+.lucky-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border: 3px solid var(--lucky-gold);
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 0 0 20px 20px;
+  background: radial-gradient(circle at 50% 30%, #8a1313 0%, #590909 70%, #3b0404 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  box-sizing: border-box;
+}
+
+/* HEAD / CLOCK */
+.lucky-round-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.lucky-round-head > div:last-child {
+  text-align: right;
+}
+
+.lucky-live-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #21c46b;
+  box-shadow: 0 0 0 4px rgba(33, 196, 107, 0.3);
+  animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(33, 196, 107, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(33, 196, 107, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(33, 196, 107, 0); }
+}
+
+.lucky-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 18px;
+  border: 2px solid var(--lucky-gold);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2b0505 0%, #170202 100%);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+}
+
+.lucky-clock span {
+  font-size: 28px;
+  font-weight: 1000;
+  color: var(--lucky-gold);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  font-family: monospace, monospace;
+}
+
+.lucky-clock small {
+  font-weight: 800;
+  color: #ffb8b8;
+}
+
+.lucky-clock-track {
+  height: 6px;
+  margin: 4px 0 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.lucky-clock-track i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #21c46b, #f6b619, #ef5350);
+  transition: width 0.25s linear;
+}
+
+/* DĨA & TÔ (BOWL & PLATE STAGE SPACIOUS) */
+.lucky-dice-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 6px 0 12px;
+  min-height: 130px;
+}
+
+.lucky-bowl-stage {
+  position: relative;
+  width: 240px;
+  height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Dĩa (Plate Base) */
+.lucky-plate-base {
+  position: absolute;
+  bottom: 0;
+  width: 230px;
+  height: 115px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #ffffff 0%, #f0f3f8 65%, #c8d3e2 85%, #8fa2bb 100%);
+  border: 4px solid #e2b036;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), inset 0 0 16px rgba(0,0,0,0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.lucky-plate-base::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px dashed #cca02a;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Khay chứa 3 xúc xắc trên Dĩa */
+.lucky-dice-tray {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.lucky-die {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 3px;
+  border: 2px solid #e5a82d;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff 0%, #fff6d6 100%);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.35);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lucky-die img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.lucky-die strong {
+  font-size: 9px;
+  color: #4a1500;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lucky-die-placeholder {
+  font-size: 24px;
+  font-weight: 900;
+  color: #cca02a;
+}
+
+/* Tô (Bowl Lid) Úp lên Dĩa */
+.lucky-bowl-lid {
+  position: absolute;
+  bottom: 6px;
+  width: 200px;
+  height: 110px;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background: radial-gradient(circle at 35% 30%, #e23b3b 0%, #a81313 55%, #590404 90%);
+  border: 3px solid #ffcc00;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.7), inset 0 6px 14px rgba(255, 255, 255, 0.35);
+  z-index: 5;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.lucky-bowl-knob {
+  position: absolute;
+  top: -10px;
+  width: 32px;
+  height: 18px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #ffee80 0%, #d49f07 100%);
+  border: 1.5px solid #fff;
+}
+
+.lucky-bowl-pattern {
+  width: 80%;
+  height: 26px;
+  border-top: 1.5px solid rgba(255, 215, 0, 0.7);
+  border-bottom: 1.5px solid rgba(255, 215, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lucky-gold-light);
+  font-weight: 900;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 2px #000;
+}
+
+.lucky-bowl-lid.shaking {
+  animation: bowlShake 0.18s infinite alternate ease-in-out;
+}
+
+@keyframes bowlShake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-8px, -5px) rotate(-4deg); }
+  50% { transform: translate(6px, -2px) rotate(3deg); }
+  75% { transform: translate(-5px, -6px) rotate(-2deg); }
+  100% { transform: translate(7px, -4px) rotate(4deg); }
+}
+
+.lucky-bowl-lid.open {
+  transform: translateY(-100px) rotate(-25deg) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* BÀN BẦU CUA TRUYỀN THỐNG 6 SẢN PHẨM (2x3 GRID SPACIOUS) */
+.lucky-products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 6px 0 12px;
+}
+
+.lucky-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 155px;
+  padding: 8px 10px;
+  border: 2px solid #d49f07;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ffffff 0%, #fffdf2 70%, #fff7d6 100%);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.lucky-product:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: #ffaa00;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.45), 0 0 14px rgba(255, 215, 0, 0.4);
+}
+
+.lucky-product.selected {
+  border-color: #e67e22;
+  background: linear-gradient(160deg, #fffcf0 0%, #ffe9b8 100%);
+  box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.4), 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+.lucky-product.is-winner {
+  border-color: #00e676 !important;
+  animation: winnerGlow 1.2s infinite alternate ease-in-out;
+  z-index: 3;
+}
+
+@keyframes winnerGlow {
+  0% { box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.4), 0 0 16px rgba(0, 230, 118, 0.6); transform: scale(1); }
+  100% { box-shadow: 0 0 0 6px rgba(0, 230, 118, 0.8), 0 0 28px rgba(0, 230, 118, 0.9); transform: scale(1.02); }
+}
+
+.lucky-product-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 50%, #fff7d6 100%);
+  border: 2.5px dashed #2196f3;
+  padding: 5px;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.1);
+}
+
+.lucky-product:nth-child(1) .lucky-product-frame { border-color: #e53935; }
+.lucky-product:nth-child(2) .lucky-product-frame { border-color: #fb8c00; }
+.lucky-product:nth-child(3) .lucky-product-frame { border-color: #8e24aa; }
+.lucky-product:nth-child(4) .lucky-product-frame { border-color: #00acc1; }
+.lucky-product:nth-child(5) .lucky-product-frame { border-color: #43a047; }
+.lucky-product:nth-child(6) .lucky-product-frame { border-color: #3949ab; }
+
+.lucky-product-frame img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.lucky-product-wreath {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 159, 7, 0.4);
+  pointer-events: none;
+}
+
+.lucky-product strong {
+  font-size: 13px;
+  color: #2b0b0b;
+  text-align: center;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.lucky-product small {
+  color: #7a500c;
+  font-weight: 800;
+  font-size: 10px;
+  background: rgba(255, 230, 160, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.lucky-product-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: none;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #14b866;
+  font-weight: 1000;
+  font-size: 11px;
+}
+
+.lucky-product.selected .lucky-product-check {
+  display: grid;
+}
+
+.lucky-my-bet-tag {
+  width: 100%;
+  margin-top: 2px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.lucky-my-bet-tag.draft {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px dashed #ffe8a1;
+  animation: draftPulse 1s infinite alternate;
+}
+
+@keyframes draftPulse {
+  0% { transform: scale(0.98); }
+  100% { transform: scale(1.02); }
+}
+
+.lucky-my-bet-tag.confirmed {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.lucky-slot-bets {
+  width: 100%;
+  margin-top: 3px;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  font-size: 10px;
+  text-align: center;
+}
+
+.lucky-slot-total {
+  font-weight: 900;
+  color: #9e1b1b;
+  display: block;
+}
+
+.lucky-slot-players {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+  max-height: 32px;
+  overflow-y: auto;
+}
+
+.lucky-slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: #2b0b0b;
+  color: var(--lucky-gold-light);
+  font-size: 9px;
+  font-weight: 800;
+  border: 1px solid var(--lucky-gold-dark);
+}
+
+.lucky-slot-chip img {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* CONTROLS AREA SPACIOUS */
+.lucky-controls {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr minmax(180px, 240px);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 2px solid var(--lucky-gold-dark);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2b0505 0%, #170202 100%);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+  margin-top: 6px;
+}
+
+.lucky-controls label {
+  display: grid;
+  gap: 3px;
+  font-weight: 800;
+  color: var(--lucky-gold-light);
+  font-size: 12.5px;
+}
+
+.lucky-controls select {
+  height: 38px;
+  border: 1.5px solid var(--lucky-gold-dark);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 8px;
+  font-weight: 900;
+  color: #333;
+  font-size: 13px;
+}
+
+.lucky-draft-total {
+  text-align: center;
+  color: #ffb8b8;
+  font-size: 13px;
+}
+
+.lucky-draft-total strong {
+  color: var(--lucky-gold-light);
+  font-size: 15px;
+}
+
+.lucky-confirm {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #f4a019 0%, #d46b00 100%);
+  box-shadow: 0 4px 14px rgba(212, 107, 0, 0.4);
+  font-weight: 1000;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.lucky-confirm.is-ready-to-confirm {
+  animation: confirmGlow 1s infinite alternate ease-in-out;
+  background: linear-gradient(135deg, #21c46b 0%, #108043 100%) !important;
+}
+
+@keyframes confirmGlow {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(33, 196, 107, 0.7); }
+  100% { transform: scale(1.02); box-shadow: 0 0 14px 4px rgba(33, 196, 107, 0.8); }
+}
+
+.lucky-help {
+  margin: 4px 0 0;
+  text-align: center;
+  color: #ffc4c4;
+  font-size: 11px;
+}
+
+/* DẢI THỐNG KÊ CẦU (FREQUENCY STATS SPACIOUS) */
+.lucky-stats-bar {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lucky-stats-title {
+  font-weight: 900;
+  color: var(--lucky-gold-light);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.lucky-stats-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+}
+
+.lucky-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.lucky-stat-item img {
+  width: 16px;
+  height: 16px;
+}
+
+/* RIGHT SIDEBAR (SPLIT NATURAL HEIGHTS FOR CHAT KTV & NGƯỜI TRONG BÀN) */
+.lucky-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.lucky-chat-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 320px;
+  border: 2px solid var(--lucky-gold-dark);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #1f0404 0%, #120202 100%);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.lucky-chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 2px solid #590909;
+  background: linear-gradient(90deg, #7a0c0c 0%, #5e0808 100%);
+  color: var(--lucky-gold-light);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.lucky-chat-messages {
+  flex: 1;
+  min-height: 180px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lucky-chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 88%;
+  align-self: flex-start;
+}
+
+.lucky-chat-msg.own {
+  align-self: flex-end;
+}
+
+.lucky-chat-msg-author {
+  font-size: 9.5px;
+  color: var(--lucky-gold-light);
+  font-weight: 800;
+}
+
+.lucky-chat-msg.own .lucky-chat-msg-author {
+  text-align: right;
+  color: #81c784;
+}
+
+.lucky-chat-msg-body {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.lucky-chat-msg.own .lucky-chat-msg-body {
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+}
+
+.lucky-chat-time {
+  font-size: 8.5px;
+  color: rgba(255, 255, 255, 0.5);
+  align-self: flex-end;
+}
+
+.lucky-chat-emoji-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 215, 0, 0.15);
+  overflow-x: auto;
+}
+
+.lucky-chat-emoji-bar button {
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.lucky-chat-emoji-bar button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lucky-chat-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.lucky-chat-input,
+.lucky-chat-input#luckyChatInput,
+.lucky-chat-input#luckyChatInput:focus {
+  flex: 1;
+  height: 34px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+
+.lucky-chat-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.lucky-chat-send {
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f4a019 0%, #d46b00 100%);
+  color: #fff;
+  font-weight: 900;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+/* LOWER PANEL FOR PARTICIPANTS IN SIDEBAR (NATURAL HEIGHT) */
+.lucky-panel {
+  min-width: 0;
+  border: 2px solid var(--lucky-gold-dark);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff 0%, #fffdf5 100%);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  overflow: hidden;
+  color: #2b0b0b;
+}
+
+.lucky-panel > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1.5px solid #ebd49b;
+  background: linear-gradient(90deg, #fff5d6 0%, #ffebae 100%);
+}
+
+.lucky-panel > header strong {
+  font-size: 12.5px;
+  color: #5e0808;
+}
+
+.lucky-panel > header span {
+  color: #7a500c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.lucky-player-list,
+.lucky-history {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 6px 8px;
+}
+
+.lucky-player-list::-webkit-scrollbar {
+  width: 4px;
+}
+.lucky-player-list::-webkit-scrollbar-thumb {
+  background: #d49f07;
+  border-radius: 3px;
+}
+
+.lucky-player {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f0e2c5;
+}
+
+.lucky-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #7a0c0c;
+  color: var(--lucky-gold-light);
+  font-weight: 900;
+  border: 1.5px solid var(--lucky-gold);
+  font-size: 11px;
+}
+
+.lucky-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lucky-player div {
+  display: grid;
+  min-width: 0;
+}
+
+.lucky-player strong {
+  color: #2b0b0b;
+  font-size: 12px;
+}
+
+.lucky-player small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #7a500c;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.lucky-player > b {
+  color: #a81313;
+  font-size: 12px;
+}
+
+/* RESULT SUMMARY POPUP MODAL */
+.lucky-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeInModal 0.25s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lucky-result-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #2b0505 0%, #170202 100%);
+  border: 3px solid #ffd700;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 215, 0, 0.35);
+  overflow: hidden;
+  color: #fff;
+  animation: popModal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popModal {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.lucky-result-header {
+  position: relative;
+  padding: 16px;
+  text-align: center;
+  background: linear-gradient(135deg, #a81313 0%, #590404 100%);
+  border-bottom: 2px solid #ffd700;
+}
+
+.lucky-result-header.win {
+  background: linear-gradient(135deg, #108043 0%, #094725 100%);
+  border-color: #00e676;
+}
+
+.lucky-result-header.lose {
+  background: linear-gradient(135deg, #7a0c0c 0%, #4a0505 100%);
+  border-color: #ff5252;
+}
+
+.lucky-result-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 1000;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.lucky-result-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.lucky-result-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lucky-result-body {
+  padding: 16px;
+}
+
+.lucky-result-dice-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.lucky-result-die-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  border: 2px solid #e5a82d;
+  border-radius: 12px;
+  background: #fff;
+  min-width: 75px;
+}
+
+.lucky-result-die-item img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.lucky-result-die-item span {
+  font-size: 10px;
+  color: #333;
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.lucky-result-details {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.lucky-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffb8b8;
+}
+
+.lucky-result-row strong {
+  font-size: 15px;
+  color: #fff;
+}
+
+.lucky-result-row.net-win strong {
+  color: #00e676;
+}
+
+.lucky-result-row.net-lose strong {
+  color: #ff5252;
+}
+
+.lucky-result-footer {
+  padding: 0 16px 16px;
+  text-align: center;
+}
+
+.lucky-result-action-btn {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f4a019 0%, #d46b00 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 1000;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(212, 107, 0, 0.4);
+}
+
+.lucky-result-action-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* RESPONSIVE LAYOUT */
+@media (max-width: 1200px) {
+  .lucky-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .lucky-shell {
+    padding: 6px 6px 20px;
+  }
+
+  .lucky-topbar {
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .lucky-topbar h2 {
+    font-size: 18px;
+  }
+
+  .lucky-wallet {
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+
+  .lucky-board {
+    padding: 12px 10px;
+    border-radius: 16px;
+    border-width: 2px;
+  }
+
+  .lucky-round-head {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+  }
+
+  .lucky-clock {
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+
+  .lucky-clock span {
+    font-size: 20px;
+  }
+
+  .lucky-dice-stage {
+    min-height: 100px;
+    margin: 4px 0 8px;
+  }
+
+  .lucky-bowl-stage {
+    transform: scale(0.82);
+    transform-origin: center;
+  }
+
+  .lucky-table-recent {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lucky-table-recent .lucky-lobby-history-list {
+    width: 100%;
+    max-width: none;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .g-hero-card.lucky .game-time-select,
+  .g-hero-card.lucky .game-stake-select {
+    padding: 0 7px !important;
+    font-size: 10px !important;
+  }
+
+  .lucky-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .lucky-product {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 145px;
+    padding: 8px 6px;
+  }
+
+  .lucky-controls {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .lucky-topbar h2 {
+    font-size: 16px;
+  }
+
+  .lucky-bowl-stage {
+    transform: scale(0.72);
+  }
+
+  .lucky-clock span {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      ".read": "auth != null",
+      ".indexOn": ["expiresAt"],
+      "$roomId": {
+        ".write": "auth != null && (!data.exists() || data.child('hostUid').val() === auth.uid || data.child('players').child(auth.uid).exists() || newData.child('players').child(auth.uid).exists())",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id','type','status','hostUid','players','updatedAt','expiresAt']) && (newData.child('type').val() === 'caro' || newData.child('type').val() === 'xiangqi' || newData.child('type').val() === 'battleship' || newData.child('type').val() === 'twentyone' || newData.child('type').val() === 'noitu' || newData.child('type').val() === 'vuatiengviet'))"
+      }
+    },
+    "roomSummaries": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      ".indexOn": ["expiresAt"]
+    },
+    "matches": {
+      ".read": "auth != null",
+      ".indexOn": ["endedAt", "expiresAt"],
+      "$matchId": {
+        ".write": "auth != null && (!data.exists() || data.child('players').child(auth.uid).exists())",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id','roomId','type','players','draw','moves','endedAt','expiresAt']) && (newData.child('type').val() === 'caro' || newData.child('type').val() === 'xiangqi' || newData.child('type').val() === 'battleship' || newData.child('type').val() === 'twentyone' || newData.child('type').val() === 'noitu' || newData.child('type').val() === 'vuatiengviet'))"
+      }
+    },
+    "noituFeedback": {
+      ".read": false,
+      "$feedbackId": {
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.hasChildren(['kind','word','accountId','createdAt']) && (newData.child('kind').val() === 'report' || newData.child('kind').val() === 'suggest') && newData.child('word').isString() && newData.child('word').val().length >= 3 && newData.child('word').val().length <= 60"
+      }
+    },
+    "twentyOneRoomSummaries": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "luckyTable": {
+      ".read": "auth != null",
+      ".write": false,
+      "state": { ".read": "auth != null" },
+      "bets": {
+        "$betId": {
+          ".write": "auth != null && (auth.uid === $betId || !data.exists())",
+          ".validate": "!newData.exists() || (newData.hasChildren(['accountId','name','amount','symbol','roundId','createdAt']) && newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('roundId').isString() && newData.child('createdAt').isNumber())"
+        }
+      },
+      "presence": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid','name','joinedAt']) && newData.child('uid').val() === auth.uid)"
+        }
+      },
+      "chats": {
+        ".read": "auth != null",
+        "$messageId": {
+          ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid','name','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length <= 200)"
+        }
+      },
+      "history": {
+        ".read": "auth != null",
+        ".write": false,
+        ".indexOn": ["createdAt", "expiresAt"]
+      }
+    },
+    "pokerTables": {
+      ".read": "auth != null",
+      ".write": false,
+      "$tableId": {
+        ".write": "auth != null && (!data.exists() || data.child('players').child(auth.uid).exists() || newData.child('players').child(auth.uid).exists() || data.child('hostUid').val() === auth.uid)",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id','type','status','maxPlayers','updatedAt']) && newData.child('id').val() === $tableId && newData.child('type').val() === 'poker' && (newData.child('status').val() === 'waiting' || newData.child('status').val() === 'playing' || newData.child('status').val() === 'finished'))",
+        "type": { ".validate": "newData.val() === 'poker'" },
+        "players": {
+          "$uid": {
+            ".validate": "$uid === auth.uid || newData.val() === data.val()"
+          }
+        }
+      }
+    },
+    "pokerChats": {
+      ".read": "auth != null",
+      ".write": false,
+      "$tableId": {
+        ".indexOn": ["createdAt"],
+        "$messageId": {
+          ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid','name','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length <= 200)"
+        }
+      }
+    },
+    "tienLenTables": {
+      ".read": "auth != null",
+      "$tableId": {
+        ".write": "auth != null && (!data.exists() || data.child('players').child(auth.uid).exists() || newData.child('players').child(auth.uid).exists())",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id','name','type','status','stake','minBalance','maxPlayers','hostUid','updatedAt']) && newData.child('id').val() === $tableId && newData.child('type').val() === 'tienlen' && (newData.child('status').val() === 'waiting' || newData.child('status').val() === 'playing' || newData.child('status').val() === 'starting') && newData.child('stake').isNumber() && newData.child('minBalance').isNumber() && newData.child('maxPlayers').val() === 4)",
+        "id": { ".validate": "!data.exists() || newData.val() === data.val()" },
+        "type": { ".validate": "newData.val() === 'tienlen'" },
+        "stake": { ".validate": "!data.exists() || newData.val() === data.val()" },
+        "minBalance": { ".validate": "!data.exists() || newData.val() === data.val()" },
+        "maxPlayers": { ".validate": "newData.val() === 4" },
+        "status": { ".validate": "!data.exists() || newData.val() === data.val()" },
+        "hostUid": { ".validate": "newData.val() === data.val() || (!data.exists() && (newData.val() === '' || newData.val() === auth.uid)) || (data.val() === '' && newData.val() === auth.uid) || data.val() === auth.uid" },
+        "roundNo": { ".validate": "!data.exists() || newData.val() === data.val()" },
+        "currentGameId": { ".validate": "newData.val() === data.val()" },
+        "previousWinnerUid": { ".validate": "newData.val() === data.val()" },
+        "publicGame": { ".validate": "newData.val() === data.val() || (!newData.exists() && newData.parent().child('hostUid').val() === auth.uid)" },
+        "players": {
+          "$uid": {
+            ".validate": "$uid === auth.uid || newData.val() === data.val()"
+          }
+        }
+      }
+    },
+    "tienLenHands": {
+      "$tableId": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": false
+        }
+      }
+    },
+    "tienLenGames": {
+      ".read": false,
+      ".write": false
+    },
+    "tienLenSpectators": {
+      "$tableId": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid','name','joinedAt']) && newData.child('uid').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length <= 80 && newData.child('joinedAt').isNumber())"
+        }
+      }
+    },
+    "coinSystem": {
+      "wallets": {
+        ".read": "auth != null",
+        ".write": false,
+        "$walletId": {
+          ".write": "auth != null && auth.uid === $walletId",
+          ".validate": "!newData.exists() || (newData.hasChildren(['accountId','balance','updatedAt']) && newData.child('accountId').isString() && newData.child('accountId').val() === $walletId && newData.child('balance').isNumber() && newData.child('balance').val() >= 0 && newData.child('updatedAt').isNumber() && (newData.child('updatedAt').val() === data.child('updatedAt').val() || (newData.child('updatedAt').val() <= now + 10000 && newData.child('updatedAt').val() >= now - 300000)) && ((!newData.child('lastRescueSpinAt').exists() || newData.child('lastRescueSpinAt').val() === data.child('lastRescueSpinAt').val()) || (newData.child('lastRescueSpinAt').isNumber() && newData.child('lastRescueSpinAt').val() <= now + 10000 && newData.child('lastRescueSpinAt').val() >= now - 60000 && newData.child('lastRescueReward').isNumber() && (newData.child('lastRescueReward').val() === 50 || newData.child('lastRescueReward').val() === 100 || newData.child('lastRescueReward').val() === 200 || newData.child('lastRescueReward').val() === 300 || newData.child('lastRescueReward').val() === 500 || newData.child('lastRescueReward').val() === 800 || newData.child('lastRescueReward').val() === 1000 || newData.child('lastRescueReward').val() === 2000 || newData.child('lastRescueReward').val() === 5000) && (newData.child('unlimited').val() === true || newData.child('balance').val() === data.child('balance').val() + newData.child('lastRescueReward').val()) && newData.child('rescueWindowStartedAt').isNumber() && newData.child('rescueWindowSpinsUsed').isNumber() && ((data.child('rescueWindowStartedAt').isNumber() && data.child('rescueWindowStartedAt').val() + 86400000 > now && newData.child('rescueWindowStartedAt').val() === data.child('rescueWindowStartedAt').val() && newData.child('rescueWindowSpinsUsed').val() === data.child('rescueWindowSpinsUsed').val() + 1 && (data.child('rescueWindowSpinsUsed').val() < 3 || data.child('lastRescueSpinAt').val() + 14400000 <= now)) || ((!data.child('rescueWindowStartedAt').exists() || data.child('rescueWindowStartedAt').val() + 86400000 <= now) && newData.child('rescueWindowStartedAt').val() >= now - 60000 && newData.child('rescueWindowStartedAt').val() <= now + 10000 && newData.child('rescueWindowSpinsUsed').val() === 1)))))",
+          "unlimited": {
+            ".validate": "!newData.exists() || newData.val() === false || newData.val() === data.val()"
+          },
+          "gameUid": {
+            ".validate": "newData.isString() && ((!data.exists() && newData.val() === auth.uid) || newData.val() === data.val())"
+          },
+          "balance": {
+            ".validate": "!data.exists() || newData.val() === data.val() || newData.parent().child('weekKey').val() !== data.parent().child('weekKey').val() || newData.parent().child('lastRescueSpinAt').val() !== data.parent().child('lastRescueSpinAt').val() || newData.parent().child('lastLuckyBetRound').val() !== data.parent().child('lastLuckyBetRound').val() || newData.parent().child('lastLuckyPayoutRound').val() !== data.parent().child('lastLuckyPayoutRound').val() || newData.parent().child('gameSettlements').val() !== data.parent().child('gameSettlements').val() || newData.parent().child('twentyOneBets').val() !== data.parent().child('twentyOneBets').val() || newData.parent().child('twentyOneRefunds').val() !== data.parent().child('twentyOneRefunds').val() || newData.parent().child('twentyOneSettlements').val() !== data.parent().child('twentyOneSettlements').val() || newData.parent().child('aiDaily').val() !== data.parent().child('aiDaily').val() || newData.parent().child('aiSettlements').val() !== data.parent().child('aiSettlements').val() || newData.parent().child('pokerSettlements').val() !== data.parent().child('pokerSettlements').val()"
+          }
+        }
+      },
+      "aiMatches": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".indexOn": ["lastActiveAt", "settledAt", "expiresAt"]
+      },
+      "transactions": {
+        ".read": "auth != null",
+        ".write": false,
+        ".indexOn": ["createdAt", "accountId"],
+        "$transactionId": {
+          ".write": "auth != null",
+          ".validate": "!newData.exists() || (!data.exists() && newData.hasChildren(['id','accountId','type','delta','createdAt']) && newData.child('id').isString() && newData.child('id').val() === $transactionId && newData.child('accountId').isString() && newData.child('type').isString() && newData.child('delta').isNumber() && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now + 10000 && newData.child('createdAt').val() >= now - 300000)",
+          "type": {
+            ".validate": "newData.val() !== 'admin_grant' && newData.val() !== 'transfer_in' && newData.val() !== 'transfer_out'"
+          }
+        }
+      },
+      "transfers": {
+        ".read": "auth != null",
+        ".write": false,
+        ".indexOn": ["createdAt", "senderId", "recipientId"]
+      },
+      "transferRates": {
+        ".read": false,
+        ".write": false
+      },
+      "settlements": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".indexOn": ["createdAt"]
+      },
+      "pokerSettlements": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".indexOn": ["createdAt"]
+      },
+      "twentyOneEscrows": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".indexOn": ["createdAt"]
+      }
+    },
+    "roomChats": {
+      "$roomId": {
+        ".read": "auth != null && (root.child('rooms').child($roomId).child('players').child(auth.uid).exists() || root.child('rooms').child($roomId).child('spectators').child(auth.uid).exists())",
+        ".indexOn": ["createdAt"],
+        ".write": "auth != null && !newData.exists() && (!root.child('rooms').child($roomId).exists() || root.child('rooms').child($roomId).child('status').val() === 'finished')",
+        "$messageId": {
+          ".write": "auth != null && ((!newData.exists() && data.child('uid').val() === auth.uid) || (newData.child('uid').val() === auth.uid && (root.child('rooms').child($roomId).child('players').child(auth.uid).exists() || root.child('rooms').child($roomId).child('spectators').child(auth.uid).exists())))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['id','uid','accountId','name','text','createdAt']) && newData.child('text').isString() && newData.child('text').val().length <= 240)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1499 @@
+    /* Lịch trực: ưu tiên khả năng đọc dữ liệu, giảm hiệu ứng trang trí gây nhiễu. */
+    #t1 {
+      --schedule-name-width: 220px
+    }
+
+    #t1>.card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(24, 38, 68, .07);
+      overflow: hidden;
+      margin-bottom: 18px
+    }
+
+    #t1>.card>.card-head {
+      padding: 14px 18px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border)
+    }
+
+    #t1 .schedule-section-title {
+      padding: 13px 18px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      border-bottom: 1px solid var(--border)
+    }
+
+    #t1 .schedule-overview-bar {
+      padding: 10px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 9px
+    }
+
+    #t1 .schedule-overview-bar>div:first-child {
+      max-width: 620px;
+      line-height: 1.55
+    }
+
+    #t1 .presence-bar {
+      margin: 9px 18px 0;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      min-height: 36px
+    }
+
+    #t1 .presence-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .45px;
+      color: var(--text3);
+      white-space: nowrap
+    }
+
+    #t1 .presence-users {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    #t1 .presence-user {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px 3px 5px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--white);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text2)
+    }
+
+    #t1 .presence-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800
+    }
+
+    #t1 .presence-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, .14)
+    }
+
+    #t1 .presence-empty {
+      font-size: 10.5px;
+      color: var(--text3)
+    }
+
+    #t1 .remote-cursor {
+      position: absolute;
+      z-index: 30;
+      pointer-events: none;
+      transform: translate(-2px, -2px);
+      transition: left .18s linear, top .18s linear;
+      filter: drop-shadow(0 2px 2px rgba(24, 38, 68, .25))
+    }
+
+    #t1 .remote-cursor-arrow {
+      font-size: 19px;
+      line-height: 1;
+      color: var(--cursor-color)
+    }
+
+    #t1 .remote-cursor-label {
+      position: absolute;
+      left: 12px;
+      top: 14px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--cursor-color);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(24, 38, 68, .2)
+    }
+
+    #t1 .toolbar {
+      gap: 10px;
+      align-items: flex-end
+    }
+
+    #t1 .toolbar .fld label {
+      margin-bottom: 5px;
+      color: var(--text3);
+      font-size: 10px;
+      letter-spacing: .35px;
+      text-transform: uppercase
+    }
+
+    #t1 .toolbar select,
+    #t1 .toolbar input {
+      height: 38px;
+      border-radius: 9px;
+      background: var(--white)
+    }
+
+    #t1 #scheduleAlerts {
+      padding: 8px 18px 10px
+    }
+
+    #t1 .schedule-alerts {
+      background: var(--white);
+      border-color: var(--gold-m);
+      box-shadow: none
+    }
+
+    #t1 .schedule-alerts summary {
+      padding: 9px 12px
+    }
+
+    #t1 .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 12px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface)
+    }
+
+    #t1 .leg {
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text2);
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    #t1 .leg-box {
+      width: 13px;
+      height: 11px;
+      border-radius: 3px
+    }
+
+    #t1 .matrix-wrap {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      max-height: none;
+      background: var(--white);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8)
+    }
+
+    #t1 table.mx {
+      min-width: 1320px;
+      width: 100%;
+      table-layout: fixed
+    }
+
+    #t1 table.mx th,
+    #t1 table.mx td {
+      border-color: #dce5f2
+    }
+
+    #t1 .col-name {
+      width: var(--schedule-name-width);
+      min-width: var(--schedule-name-width)
+    }
+
+    #t1 .mx-r1,
+    #t1 .mx-r2 {
+      position: sticky;
+      z-index: 12
+    }
+
+    #t1 .mx-r1 {
+      top: 0;
+      height: 34px;
+      background: #244f8f
+    }
+
+    #t1 .mx-r2 {
+      top: 34px;
+      height: 24px;
+      background: #193f79
+    }
+
+    #t1 .mx-r1 th {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .92)
+    }
+
+    #t1 .mx-r2 th {
+      font-size: 9px;
+      color: rgba(255, 255, 255, .72)
+    }
+
+    #t1 .mx-r1 .th-nm,
+    #t1 .mx-r2 .th-nm2 {
+      width: var(--schedule-name-width);
+      min-width: var(--schedule-name-width);
+      padding-left: 12px;
+      z-index: 16
+    }
+
+    #t1 .mx-r2 .th-nm2 {
+      font-size: 9px;
+      color: rgba(255, 255, 255, .68)
+    }
+
+    #t1 td.nm {
+      width: var(--schedule-name-width);
+      min-width: var(--schedule-name-width);
+      height: 42px;
+      padding: 0 12px;
+      font-size: 12px;
+      background: var(--white);
+      box-shadow: 3px 0 8px rgba(24, 38, 68, .07)
+    }
+
+    #t1 tbody.rows tr:nth-child(even) td.nm {
+      background: #f8fafd
+    }
+
+    #t1 td.dc {
+      height: 42px;
+      min-width: 34px;
+      background: var(--white)
+    }
+
+    #t1 tbody.rows tr:nth-child(even) td.dc.off {
+      background: #f8fafd
+    }
+
+    #t1 td.dc.c-toi {
+      background: #edf4ff
+    }
+
+    #t1 td.dc.c-t7 {
+      background: #fff8df
+    }
+
+    #t1 td.dc.c-toicn {
+      background: #e9fbf6
+    }
+
+    #t1 td.dc.vcn.off {
+      background: #f3fbf7
+    }
+
+    #t1 td.dc.vt7.off {
+      background: #fffbeb
+    }
+
+    #t1 .chk {
+      font-size: 18px;
+      line-height: 1
+    }
+
+    #t1 .sun-day-badge {
+      right: 2px;
+      bottom: 2px;
+      min-width: 17px;
+      height: 17px;
+      line-height: 15px;
+      font-size: 9px;
+      border: 2px solid var(--white);
+      box-shadow: 0 1px 5px rgba(22, 163, 74, .32)
+    }
+
+    #t1 .cnt-row td {
+      height: 25px;
+      font-size: 10px;
+      background: #f3f6fb
+    }
+
+    #t1 .cnt-row .nm {
+      height: 25px;
+      background: #edf2f8;
+      font-size: 10px
+    }
+
+    /* Ngày hiện tại và crosshair: rõ nhưng không lấn át dữ liệu. */
+    #t1 td.dc.today-col,
+    #t1 th.today-th {
+      animation: none !important;
+      box-shadow: inset 0 0 0 2px var(--gold) !important
+    }
+
+    #t1 td.dc.today-col::before {
+      display: none !important
+    }
+
+    #t1 th.today-th {
+      background: var(--gold) !important;
+      color: #fff !important
+    }
+
+    #t1 .wow-beam,
+    #t1 .wow-crosshair-dot {
+      display: none !important
+    }
+
+    #t1 tbody.rows tr.row-hover td.nm {
+      transform: none;
+      text-shadow: none;
+      background: #fff7df !important;
+      color: var(--blue-dd)
+    }
+
+    #t1 tbody.rows tr.row-hover td.dc {
+      box-shadow: inset 0 1px rgba(244, 163, 29, .3), inset 0 -1px rgba(244, 163, 29, .3)
+    }
+
+    #t1 td.dc.col-hover {
+      box-shadow: inset 1px 0 rgba(42, 90, 164, .22), inset -1px 0 rgba(42, 90, 164, .22)
+    }
+
+    /* Danh sách ca ngày CN là khu vực chỉnh sửa chi tiết, tách nhẹ khỏi ma trận. */
+    #t1 #sunDayCard {
+      border-color: var(--blue-m)
+    }
+
+    #t1 #sunDayCard>.card-head {
+      background: linear-gradient(90deg, var(--blue-l), var(--white));
+      border-bottom-color: var(--blue-m) !important;
+      padding: 13px 18px
+    }
+
+    #t1 #sunDayCard>.card-head>div:first-child {
+      color: var(--blue) !important
+    }
+
+    #t1 .sun-row {
+      padding: 11px 18px;
+      align-items: center;
+      gap: 14px
+    }
+
+    #t1 .sun-date {
+      width: 130px;
+      padding: 0
+    }
+
+    #t1 .sun-date .badge {
+      font-size: 11.5px;
+      padding: 4px 9px
+    }
+
+    #t1 .sun-staff {
+      gap: 6px
+    }
+
+    #t1 .s-btn {
+      padding: 5px 11px;
+      font-size: 11.5px;
+      border-radius: 8px
+    }
+
+    #t1 .s-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 2px 7px rgba(42, 90, 164, .25)
+    }
+
+    @media(max-width:900px) {
+      #t1 {
+        --schedule-name-width: 170px
+      }
+
+      #t1 .matrix-wrap {
+        max-height: none;
+        border-radius: 8px
+      }
+
+      #t1 table.mx {
+        min-width: 1250px
+      }
+
+      #t1 td.nm,
+      #t1 td.dc {
+        height: 38px
+      }
+
+      #t1 .sun-row {
+        align-items: flex-start
+      }
+    }
+
+    @media(max-width:600px) {
+      #t1 {
+        --schedule-name-width: 145px
+      }
+
+      #t1>.card {
+        border-radius: 12px
+      }
+
+      #t1>.card>.card-head {
+        padding: 12px
+      }
+
+      #t1 #scheduleAlerts {
+        padding: 7px 10px
+      }
+
+      #t1 .legend {
+        padding: 6px 8px;
+        gap: 5px 9px
+      }
+
+      #t1 table.mx {
+        min-width: 1160px
+      }
+
+      #t1 td.nm {
+        padding: 0 7px;
+        font-size: 10.5px
+      }
+
+      #t1 .sun-row {
+        display: block;
+        padding: 10px 12px
+      }
+
+      #t1 .sun-date {
+        width: auto;
+        margin-bottom: 8px;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap
+      }
+    }
+
+    /* ============================================================
+   MOBILE UI — tối ưu riêng cho màn hình cảm ứng
+   ============================================================ */
+    @media (max-width:700px) {
+      body {
+        font-size: 13px;
+        overflow-x: hidden
+      }
+
+      /* Header không sticky trên mobile để không chiếm gần nửa màn hình. */
+      .hdr {
+        position: relative;
+        top: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 10px;
+        padding: 9px 10px;
+        min-height: 0;
+        border-bottom-width: 1px
+      }
+
+      .hdr-brand {
+        min-width: 0;
+        gap: 8px
+      }
+
+      .hdr-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px
+      }
+
+      .hdr-logo img {
+        width: 32px !important;
+        height: 32px !important
+      }
+
+      .hdr-title {
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+      }
+
+      .hdr-sub {
+        font-size: 9px;
+        letter-spacing: .45px
+      }
+
+      .hdr-right {
+        display: contents
+      }
+
+      .conn-badge {
+        display: none
+      }
+
+      .hdr {
+        grid-template-columns: minmax(0, 1fr) auto auto
+      }
+
+      .hdr-avatar-btn {
+        grid-column: 2;
+        padding: 3px 8px 3px 3px;
+        max-width: 145px;
+        min-width: 0
+      }
+
+      #userBadgeName {
+        max-width: 105px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+      }
+
+      .mobile-tools-btn {
+        display: flex;
+        grid-column: 3;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, .3);
+        background: rgba(255, 255, 255, .12);
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer
+      }
+
+      .hdr-actions {
+        display: none;
+        position: absolute;
+        right: 8px;
+        top: calc(100% + 7px);
+        z-index: 900;
+        width: 210px;
+        padding: 8px;
+        background: rgba(21, 47, 96, .98);
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 12px;
+        box-shadow: 0 14px 38px rgba(15, 23, 42, .3)
+      }
+
+      .hdr-actions.open {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px
+      }
+
+      .hdr-actions .hbtn,
+      .hdr-actions .btn {
+        width: 100%;
+        min-height: 40px;
+        padding: 7px 11px;
+        justify-content: flex-start;
+        font-size: 12px;
+        white-space: nowrap
+      }
+
+      /* Điều hướng dưới cùng, thuận tay khi dùng điện thoại. */
+      .tabs {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+        gap: 5px;
+        z-index: 700;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        border-top: 1px solid var(--border);
+        border-bottom: 0;
+        box-shadow: 0 -5px 20px rgba(24, 38, 68, .12)
+      }
+
+      .tabs::-webkit-scrollbar {
+        display: none
+      }
+
+      .tab {
+        min-height: 42px;
+        padding: 8px 13px;
+        font-size: 11.5px;
+        scroll-snap-align: center;
+        flex: 0 0 auto
+      }
+
+      .main {
+        padding: 10px 7px calc(78px + env(safe-area-inset-bottom))
+      }
+
+      .card,
+      .dsh-card,
+      .stbl-card {
+        border-radius: 12px;
+        margin-bottom: 12px
+      }
+
+      .card-head {
+        padding: 12px;
+        align-items: flex-start
+      }
+
+      .card-body {
+        padding: 12px 10px
+      }
+
+      .perm-banner {
+        padding: 9px 11px;
+        margin-bottom: 10px;
+        font-size: 11.5px;
+        line-height: 1.45
+      }
+
+      /* Form và toolbar đủ rộng để bấm bằng ngón tay. */
+      .toolbar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px
+      }
+
+      .toolbar .fld {
+        min-width: 0
+      }
+
+      .toolbar .fld select,
+      .toolbar .fld input {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: 42px
+      }
+
+      .toolbar>.btn {
+        min-height: 42px;
+        justify-content: center
+      }
+
+      #t1 .card-head .toolbar {
+        grid-template-columns: minmax(0, 1.5fr) minmax(88px, .8fr)
+      }
+
+      #t1 .card-head .toolbar>.btn {
+        grid-column: 1/-1
+      }
+
+      #t1 .schedule-section-title {
+        padding: 11px 12px 8px;
+        font-size: 13px
+      }
+
+      #t1 .schedule-overview-bar {
+        padding: 9px 10px 0;
+        display: block
+      }
+
+      #t1 .schedule-overview-bar>div:first-child {
+        font-size: 11px !important;
+        margin-bottom: 8px
+      }
+
+      #t1 .legend {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 7px 3px;
+        gap: 8px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch
+      }
+
+      #t1 .legend::-webkit-scrollbar {
+        display: none
+      }
+
+      #t1 .leg {
+        flex: 0 0 auto;
+        font-size: 10.5px
+      }
+
+      /* Ma trận: cuộn ngang mượt, cột tên luôn cố định. */
+      #t1 .matrix-wrap {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity
+      }
+
+      #t1 table.mx {
+        min-width: 1120px
+      }
+
+      #t1 .mx-r1 .th-nm,
+      #t1 .mx-r2 .th-nm2,
+      #t1 td.nm {
+        position: sticky;
+        left: 0
+      }
+
+      #t1 .mx-r1 .th-nm,
+      #t1 .mx-r2 .th-nm2 {
+        z-index: 18
+      }
+
+      #t1 td.nm {
+        z-index: 8;
+        box-shadow: 4px 0 9px rgba(24, 38, 68, .13)
+      }
+
+      #t1 td.nm,
+      #t1 td.dc {
+        height: 40px
+      }
+
+      /* Danh sách Chủ nhật/ngày lễ chuyển thành các nút dễ chạm. */
+      #t1 .sun-staff,
+      .hl-staff-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px
+      }
+
+      #t1 .s-btn,
+      .hl-s-btn {
+        min-height: 38px;
+        width: 100%;
+        padding: 6px 7px;
+        white-space: normal;
+        line-height: 1.25
+      }
+
+      .hl-day-meta {
+        padding: 11px 12px
+      }
+
+      .hl-shift-header {
+        padding: 9px 11px
+      }
+
+      .hl-staff-row {
+        padding: 10px !important
+      }
+
+      /* Dashboard và bảng thống kê. */
+      .dsh-row,
+      .dsh-row-3 {
+        grid-template-columns: 1fr !important;
+        gap: 11px !important
+      }
+
+      .dsh-card-title {
+        padding: 12px 13px 0
+      }
+
+      .dsh-week-item,
+      .dsh-alert,
+      .dsh-my-shift {
+        padding-left: 13px;
+        padding-right: 13px
+      }
+
+      .dsh-week-label {
+        min-width: 62px
+      }
+
+      .dsh-balance {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr) !important
+      }
+
+      .st {
+        min-width: 760px
+      }
+
+      /* Đổi ca: các vế xếp dọc, mũi tên quay theo chiều dọc. */
+      .swap-grid-2col {
+        grid-template-columns: 1fr !important;
+        gap: 10px
+      }
+
+      .swap-card,
+      .swap-open-card {
+        padding: 12px
+      }
+
+      .swap-card-head {
+        align-items: flex-start;
+        gap: 8px
+      }
+
+      .swap-shift-grid {
+        grid-template-columns: 1fr;
+        gap: 7px
+      }
+
+      .swap-shift-arrow {
+        margin: auto;
+        transform: rotate(90deg);
+        width: 30px;
+        height: 30px
+      }
+
+      .swap-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px
+      }
+
+      .swap-actions .btn {
+        justify-content: center;
+        min-height: 40px
+      }
+
+      .swap-open-card {
+        display: block
+      }
+
+      .swap-open-actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 7px
+      }
+
+      .swap-mode-tabs {
+        position: sticky;
+        top: 0;
+        z-index: 2
+      }
+
+      /* Modal dạng bottom sheet, không bị bàn phím che. */
+      .modal-bg {
+        align-items: flex-end;
+        padding: 0
+      }
+
+      .modal {
+        width: 100%;
+        max-width: none !important;
+        max-height: 92dvh;
+        border-radius: 20px 20px 0 0;
+        padding: 20px 15px calc(16px + env(safe-area-inset-bottom))
+      }
+
+      .modal-title {
+        font-size: 16px;
+        margin-bottom: 14px
+      }
+
+      .modal-row {
+        display: block
+      }
+
+      .modal-field input,
+      .modal-field select,
+      .modal-field textarea {
+        min-height: 43px;
+        font-size: 16px
+      }
+
+      .modal-actions {
+        position: sticky;
+        bottom: 0;
+        background: var(--white);
+        margin: 16px -15px -16px;
+        padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border)
+      }
+
+      .modal-actions .btn {
+        min-height: 42px;
+        justify-content: center
+      }
+
+      .avatar-view-box {
+        min-width: 0;
+        width: calc(100% - 28px);
+        padding: 24px 18px
+      }
+
+      .avatar-view-img {
+        width: 112px !important;
+        height: 112px !important
+      }
+
+      #toastWrap {
+        left: 10px;
+        right: 10px;
+        bottom: calc(72px + env(safe-area-inset-bottom))
+      }
+
+      .toast {
+        max-width: none;
+        width: 100%;
+        transform: translateY(130%)
+      }
+
+      .toast.show {
+        transform: translateY(0)
+      }
+
+      #syncStatus {
+        position: absolute;
+        top: 58px;
+        right: 9px;
+        bottom: auto;
+        z-index: 650;
+        padding: 5px 10px;
+        gap: 6px;
+        font-size: 10.5px;
+        box-shadow: 0 5px 16px rgba(24, 38, 68, .16)
+      }
+
+      #syncStatus .sync-dot {
+        width: 6px;
+        height: 6px
+      }
+
+      .ck-app {
+        margin: -3px;
+        padding: 8px;
+        border-radius: 12px
+      }
+
+      .ck-panel {
+        padding: 14px;
+        border-radius: 14px
+      }
+
+      .ck-grid {
+        grid-template-columns: 1fr;
+        gap: 16px
+      }
+
+      .ck-head {
+        align-items: flex-start
+      }
+
+      .ck-auth {
+        padding: 5px 8px
+      }
+
+      .ck-fields {
+        grid-template-columns: 1fr
+      }
+
+      .ck-field.full {
+        grid-column: auto
+      }
+
+      .ck-log-panel {
+        min-height: 360px
+      }
+
+      .ck-log {
+        height: 340px
+      }
+
+      .ck-brand h2 {
+        font-size: 16px
+      }
+
+      .ck-simple-body {
+        padding: 13px
+      }
+
+      .ck-target-bar {
+        display: block;
+        padding: 11px
+      }
+
+      .ck-target-bar select {
+        min-width: 0;
+        width: 100%
+      }
+
+      .ck-target-bar .btn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 9px
+      }
+
+      .ck-simple-actions {
+        grid-template-columns: 1fr
+      }
+
+      .ck-info-row {
+        padding: 11px
+      }
+
+      .ck-info-row strong {
+        max-width: 58%
+      }
+    }
+
+    @media (max-width:380px) {
+
+      .toolbar,
+      #t1 .card-head .toolbar {
+        grid-template-columns: 1fr
+      }
+
+      #t1 .card-head .toolbar>.btn {
+        grid-column: auto
+      }
+
+      #t1 .sun-staff,
+      .hl-staff-row {
+        grid-template-columns: 1fr
+      }
+
+      .hdr-avatar-btn {
+        max-width: 130px
+      }
+
+      #userBadgeName {
+        max-width: 82px
+      }
+    }
+
+    /* Mobile responsive polish — giữ nguyên bố cục desktop */
+    @media (max-width:700px) {
+      html {
+        scroll-padding-bottom: 82px
+      }
+
+      body {
+        background: #f4f7fc;
+        -webkit-tap-highlight-color: transparent
+      }
+
+      button,
+      select,
+      input,
+      textarea {
+        touch-action: manipulation
+      }
+
+      .hdr {
+        position: relative;
+        top: 0;
+        z-index: 720;
+        padding-top: max(9px, env(safe-area-inset-top))
+      }
+
+      .hdr-title {
+        max-width: 42vw
+      }
+
+      .hdr-avatar-btn {
+        height: 40px
+      }
+
+      .mobile-tools-btn {
+        height: 40px
+      }
+
+      .hdr-actions {
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 9px
+      }
+
+      .tabs {
+        padding-left: 10px;
+        padding-right: 10px
+      }
+
+      .tab {
+        min-width: 82px;
+        min-height: 46px;
+        padding: 7px 11px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.15
+      }
+
+      .tab.active {
+        box-shadow: 0 4px 12px rgba(42, 90, 164, .24)
+      }
+
+      .main {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 8px;
+        padding-right: 8px
+      }
+
+      .panel {
+        width: 100%;
+        min-width: 0
+      }
+
+      .card-head {
+        flex-direction: column;
+        align-items: stretch
+      }
+
+      .card-head>div:first-child {
+        min-width: 0
+      }
+
+      .card-head>.btn {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center
+      }
+
+      .card-body {
+        min-width: 0
+      }
+
+      .btn,
+      .hbtn {
+        min-height: 42px
+      }
+
+      .fld label {
+        margin-bottom: 6px
+      }
+
+      select,
+      input {
+        font-size: 16px
+      }
+
+      #t1 .card-head {
+        display: block
+      }
+
+      #t1 .card-head .toolbar {
+        display: grid
+      }
+
+      #t1 .card-head .toolbar .fld:first-child>div {
+        width: 100%
+      }
+
+      #t1 .card-head .toolbar .fld:first-child select {
+        flex: 1
+      }
+
+      #t1 .card-head .toolbar .fld:first-child .btn {
+        width: 43px;
+        min-width: 43px;
+        height: 43px !important;
+        padding: 0 !important
+      }
+
+      #t1 .presence-bar {
+        margin: 8px 9px 0;
+        align-items: flex-start
+      }
+
+      #t1 .presence-users {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 2px;
+        scrollbar-width: none
+      }
+
+      #t1 .presence-users::-webkit-scrollbar {
+        display: none
+      }
+
+      #t1 .presence-user {
+        flex: 0 0 auto
+      }
+
+      #t1 .matrix-wrap {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        margin-left: 0;
+        margin-right: 0
+      }
+
+      #t1 td.nm {
+        font-size: 10px;
+        line-height: 1.15
+      }
+
+      #t1 #sunDayCard>.card-head {
+        display: flex
+      }
+
+      #t1 #sunDayCard>.card-head>div:last-child {
+        line-height: 1.5
+      }
+
+      .stbl-card {
+        max-width: 100% !important
+      }
+
+      .stbl-card>.head {
+        padding: 11px 12px;
+        gap: 8px;
+        flex-wrap: wrap
+      }
+
+      .stbl-card>div:has(table) {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch
+      }
+
+      table.st {
+        min-width: 720px
+      }
+
+      table.st th,
+      table.st td {
+        padding: 9px 10px
+      }
+
+      #t3 table.st {
+        min-width: 500px
+      }
+
+      #t3 .card-body {
+        padding: 8px 0
+      }
+
+      #t3 .stbl-card {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0
+      }
+
+      .kpi-row {
+        gap: 8px
+      }
+
+      .kpi {
+        padding: 12px 10px;
+        min-width: 0
+      }
+
+      .kpi-val {
+        font-size: 20px
+      }
+
+      .formula {
+        padding: 11px 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere
+      }
+
+      .acc-grid {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+
+      .acc-card {
+        padding: 14px;
+        gap: 9px
+      }
+
+      .acc-meta {
+        flex-wrap: wrap;
+        line-height: 1.45
+      }
+
+      .acc-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px
+      }
+
+      .acc-actions .btn {
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+        padding: 7px
+      }
+
+      .holiday-item {
+        display: grid;
+        grid-template-columns: 1fr;
+        padding: 13px 14px;
+        gap: 8px
+      }
+
+      .holiday-item>div:first-child {
+        display: none
+      }
+
+      .hl-date,
+      .hl-body {
+        min-width: 0;
+        width: 100%
+      }
+
+      #tSwap>.card>.card-head>div:last-child {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        gap: 8px !important
+      }
+
+      #tSwap>.card>.card-head>div:last-child .btn {
+        min-height: 44px;
+        justify-content: center;
+        white-space: normal
+      }
+
+      .swap-actions {
+        grid-template-columns: 1fr
+      }
+
+      .swap-open-actions {
+        display: grid;
+        grid-template-columns: 1fr
+      }
+
+      .swap-mode-tabs button {
+        min-height: 44px;
+        white-space: normal
+      }
+
+      .ck-simple-card>.card-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center
+      }
+
+      .ck-simple-card>.card-head .ck-auth {
+        align-self: center;
+        white-space: nowrap
+      }
+
+      .ck-target-bar {
+        margin-bottom: 12px
+      }
+
+      .ck-target-bar select {
+        height: 46px;
+        font-size: 16px
+      }
+
+      .ck-target-bar .btn {
+        min-height: 46px
+      }
+
+      .ck-info-row {
+        display: grid;
+        grid-template-columns: minmax(105px, .85fr) minmax(0, 1.15fr);
+        align-items: start;
+        gap: 10px
+      }
+
+      .ck-info-row strong {
+        max-width: none !important;
+        white-space: normal;
+        text-align: right;
+        overflow-wrap: anywhere;
+        line-height: 1.45
+      }
+
+      .ck-simple-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        margin: 14px -5px -5px;
+        padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+      }
+
+      .ck-simple-actions .btn {
+        min-height: 58px;
+        font-size: 15px
+      }
+
+      .dialog-box {
+        width: calc(100% - 24px);
+        padding: 25px 18px 18px;
+        border-radius: 18px
+      }
+
+      .dialog-msg {
+        font-size: 13px;
+        line-height: 1.6
+      }
+
+      .dialog-actions {
+        flex-direction: column-reverse
+      }
+
+      .dialog-actions .btn {
+        width: 100%;
+        min-height: 46px
+      }
+
+      .login-box {
+        width: calc(100% - 24px);
+        padding: 32px 20px;
+        border-radius: 18px
+      }
+    }
+
+    @media (max-width:420px) {
+      .hdr-title {
+        max-width: 34vw
+      }
+
+      .hdr-avatar-btn {
+        max-width: 118px
+      }
+
+      #userBadgeName {
+        max-width: 72px
+      }
+
+      .tab {
+        min-width: 76px;
+        font-size: 10.5px
+      }
+
+      .acc-actions {
+        grid-template-columns: 1fr
+      }
+
+      #tSwap>.card>.card-head>div:last-child {
+        grid-template-columns: 1fr
+      }
+
+      .ck-simple-card>.card-head {
+        grid-template-columns: 1fr
+      }
+
+      .ck-simple-card>.card-head .ck-auth {
+        justify-self: start;
+        margin-top: 4px
+      }
+
+      .ck-info-row {
+        grid-template-columns: 1fr
+      }
+
+      .ck-info-row strong {
+        text-align: left
+      }
+    }

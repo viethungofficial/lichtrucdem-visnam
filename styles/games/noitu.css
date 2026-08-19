@@ -1,0 +1,345 @@
+/* Style definitions for Nối Từ (Word-Chain Game) */
+
+.noitu-arena {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 12px;
+  box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.noitu-status-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.noitu-target-badge,
+.noitu-progress-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.noitu-target-badge small,
+.noitu-progress-badge small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.noitu-target-badge strong {
+  font-size: 20px;
+  font-weight: 900;
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+.noitu-progress-badge strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: #34d399;
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+}
+
+.noitu-milestone-bar {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.noitu-milestone-bar span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.noitu-milestone-bar span.achieved {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+}
+
+.noitu-feed-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 180px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 12px;
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.noitu-feed-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  max-width: 85%;
+  animation: noituPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes noituPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.noitu-feed-item.own {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border-bottom-right-radius: 2px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.noitu-feed-item.ai,
+.noitu-feed-item.opponent {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #334155, #1e293b);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom-left-radius: 2px;
+}
+
+.noitu-feed-user {
+  font-size: 12px;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.noitu-feed-word {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: lowercase;
+}
+
+.noitu-feed-definition {
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 3px solid #db2777;
+  color: #cbd5e1;
+  width: 100%;
+  box-sizing: border-box;
+  font-style: italic;
+}
+
+.noitu-feed-item.own .noitu-feed-definition {
+  border-left-color: #38bdf8;
+  color: #e2e8f0;
+}
+
+.noitu-input-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.noitu-input-box input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.noitu-input-box input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+.noitu-input-box button {
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.noitu-input-box button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+}
+
+.noitu-input-box button:active {
+  transform: translateY(1px);
+}
+
+/* Logo icon styling for Nối Từ in lobby card */
+.g-game-logo.noitu-logo {
+  color: #ffffff;
+}
+
+/* Custom Pink/Purple Theme for Nối Từ */
+.noitu-arena,
+.ai-noitu,
+.ai-game-shell.ai-noitu {
+  background: linear-gradient(135deg, #1e0817 0%, #0f1222 70%, #080811 100%) !important;
+  border: 1px solid rgba(219, 39, 119, 0.4) !important;
+  box-shadow: 0 16px 40px rgba(219, 39, 119, 0.2) !important;
+}
+
+.noitu-target-badge {
+  background: linear-gradient(135deg, rgba(131, 24, 67, 0.4), rgba(8, 10, 24, 0.9)) !important;
+  border: 1px solid rgba(219, 39, 119, 0.4) !important;
+}
+
+.noitu-target-badge strong {
+  color: #f43f5e !important;
+  text-shadow: 0 0 12px rgba(244, 63, 94, 0.5) !important;
+}
+
+.noitu-input-box input {
+  border: 2px solid rgba(219, 39, 119, 0.4) !important;
+  background: rgba(8, 8, 16, 0.9) !important;
+}
+
+.noitu-input-box input:focus {
+  border-color: #db2777 !important;
+  box-shadow: 0 0 16px rgba(219, 39, 119, 0.35) !important;
+}
+
+.noitu-input-box button.btn-primary,
+.noitu-input-box button:not(.btn-red) {
+  background: linear-gradient(135deg, #db2777, #be185d) !important;
+  box-shadow: 0 4px 14px rgba(219, 39, 119, 0.4) !important;
+}
+
+.noitu-input-box button.btn-primary:hover,
+.noitu-input-box button:not(.btn-red):hover {
+  box-shadow: 0 6px 20px rgba(219, 39, 119, 0.6) !important;
+}
+
+/* Standard Arena Style overrides for PVP Mode */
+body.standard-game-active .g-arena-container.noitu-arena-wrap {
+  gap: 7px;
+  padding: 0;
+  border: 1px solid #cbd8e8;
+  border-radius: 18px;
+  background: #f6f9fd !important;
+  color: #17233a;
+  box-shadow: 0 10px 30px rgba(20, 48, 82, .13);
+}
+
+body.standard-game-active .noitu-arena-wrap .noitu-board-stage {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100% !important;
+  height: auto !important;
+  padding: 4px !important;
+  overflow: visible !important;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
+  container-type: normal !important;
+}
+
+body.standard-game-active .noitu-arena-wrap .noitu-arena {
+  width: 100% !important;
+  max-width: 700px !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(135deg, #1e0817 0%, #0f1222 70%, #080811 100%) !important;
+  border: 1px solid rgba(219, 39, 119, 0.4) !important;
+  box-shadow: 0 16px 40px rgba(219, 39, 119, 0.2) !important;
+  margin: 0 auto;
+}
+
+body.standard-game-active .noitu-arena-wrap .g-player-card .game-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px !important;
+  height: 54px !important;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+}
+
+body.standard-game-active .noitu-arena-wrap .g-player-card img.game-avatar {
+  width: 54px !important;
+  height: 54px !important;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #cbd8e8;
+}
+
+.noitu-progress-badge em { display:block; margin-top:3px; color:#fbcfe8; font-size:10px; font-style:normal; font-weight:800; }
+.noitu-word-report { margin-left:auto; padding:1px 6px; border:0; border-radius:6px; background:transparent; color:#94a3b8; cursor:pointer; font-size:13px; }
+.noitu-word-report:hover { color:#fb7185; background:rgba(251,113,133,.12); }
+.noitu-input-box .noitu-hint-btn { background:linear-gradient(135deg,#d97706,#b45309) !important; border:1px solid #fbbf24 !important; color:#fff !important; }
+.noitu-suggest-btn { align-self:center; margin-top:6px; border:0; background:transparent; color:#f9a8d4; cursor:pointer; font-size:11px; font-weight:800; }
+.noitu-suggest-btn:hover { color:#fce7f3; text-decoration:underline; }
+.noitu-result-summary { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:10px 14px; border:1px solid rgba(251,191,36,.4); border-radius:10px; background:rgba(120,53,15,.22); color:#fef3c7; }
+.noitu-result-summary strong { color:#fbbf24; }
+.noitu-result-summary span { font-size:11px; font-weight:700; text-align:right; }
+
+/* PvP arena refresh */
+.noitu-pvp-chain { padding:6px 10px; border-radius:999px; background:#ede9fe; color:#6d28d9; font-size:11px; font-weight:900; }
+.noitu-target-badge em { display:block; margin-top:3px; color:#f9a8d4; font-size:10px; font-style:normal; font-weight:800; }
+body.standard-game-active .noitu-arena-wrap .g-arena-top-bar { margin:0; border-radius:17px 17px 0 0; background:linear-gradient(100deg,#4c1d95,#9d174d); border-bottom:2px solid #fbbf24; }
+body.standard-game-active .noitu-arena-wrap .g-arena-status-strip { margin:0 8px; border-radius:0 0 12px 12px; background:#fff; border:1px solid #e2e8f0; border-top:0; }
+body.standard-game-active .noitu-pvp-player { border:2px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc); transition:.2s ease; }
+body.standard-game-active .noitu-pvp-player.is-me { border-color:#93c5fd; box-shadow:inset 0 0 0 2px #dbeafe; }
+body.standard-game-active .noitu-pvp-player.is-rival { border-color:#fda4af; box-shadow:inset 0 0 0 2px #ffe4e6; }
+body.standard-game-active .noitu-pvp-player.turn { transform:translateY(-3px); border-color:#fbbf24; box-shadow:0 9px 22px rgba(245,158,11,.23),inset 0 0 0 2px #fef3c7; }
+body.standard-game-active .noitu-pvp-player.turn:before { content:'ĐANG NỐI'; position:absolute; top:-9px; left:50%; transform:translateX(-50%); padding:2px 8px; border-radius:999px; background:#f59e0b; color:#fff; font-size:8px; font-weight:900; white-space:nowrap; }
+.noitu-pvp-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; background:#fff; border:1px solid #cbd8e8; border-radius:12px; margin:0 8px 8px; }
+.noitu-pvp-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+body.standard-game-active .noitu-arena-wrap #pvpNoituFeed { min-height:210px; max-height:360px; background:radial-gradient(circle at 50% 0,rgba(157,23,77,.2),rgba(2,6,23,.82)); }
+body.standard-game-active .noitu-arena-wrap .noitu-input-box { padding:7px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(249,168,212,.2); }
+@media(max-width:700px){.noitu-pvp-footer{align-items:stretch;flex-direction:column}.noitu-pvp-actions{justify-content:stretch}.noitu-pvp-actions .btn{flex:1}.noitu-pvp-chain{display:none}body.standard-game-active .noitu-pvp-player.turn{transform:none}.noitu-input-box{flex-wrap:wrap}.noitu-input-box input{flex-basis:100%}.noitu-input-box button{flex:1;padding:10px 8px}}

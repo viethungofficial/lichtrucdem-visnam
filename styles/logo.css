@@ -1,0 +1,69 @@
+    .load-logo {
+      width: 170px !important;
+      height: 170px !important
+    }
+
+    .load-logo img {
+      width: 170px !important;
+      height: 170px !important;
+      object-fit: contain !important;
+      border-radius: 22px !important
+    }
+
+    .login-logo {
+      width: 118px !important;
+      height: 118px !important;
+      margin-bottom: 16px !important
+    }
+
+    .login-logo img {
+      width: 118px !important;
+      height: 118px !important;
+      object-fit: contain !important
+    }
+
+    .hdr-logo {
+      width: 52px !important;
+      height: 52px !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      background: #fff !important;
+      border: 2px solid rgba(255, 255, 255, .9) !important;
+      box-shadow: 0 4px 14px rgba(8, 31, 72, .32) !important
+    }
+
+    .hdr-logo img {
+      width: 52px !important;
+      height: 52px !important;
+      object-fit: cover !important
+    }
+
+    .tabs {
+      top: 73px
+    }
+
+    @media(max-width:700px) {
+
+      .load-logo,
+      .load-logo img {
+        width: 138px !important;
+        height: 138px !important
+      }
+
+      .login-logo,
+      .login-logo img {
+        width: 100px !important;
+        height: 100px !important
+      }
+
+      .hdr-logo,
+      .hdr-logo img {
+        width: 44px !important;
+        height: 44px !important
+      }
+
+      .tabs {
+        top: auto !important;
+        bottom: 0
+      }
+    }

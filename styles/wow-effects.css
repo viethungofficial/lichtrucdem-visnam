@@ -1,0 +1,200 @@
+    /* ── Hôm nay – viền chạy sáng kiểu neon xoay quanh ── */
+    @keyframes todayGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 2px var(--gold), 0 0 14px 4px rgba(244, 163, 29, 0.65), inset 0 0 10px rgba(244, 163, 29, 0.25);
+      }
+
+      50% {
+        box-shadow: 0 0 0 2px #fff, 0 0 28px 10px rgba(244, 163, 29, 1), inset 0 0 16px rgba(244, 163, 29, 0.5);
+      }
+    }
+
+    td.dc.today-col {
+      animation: todayGlow 1.4s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    th.today-th {
+      animation: todayGlow 1.4s ease-in-out infinite;
+    }
+
+    td.dc.today-col::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 3px;
+      background: conic-gradient(from 0deg, var(--gold), transparent 25%, transparent 75%, var(--gold));
+      z-index: -1;
+      animation: spinBorder 2.2s linear infinite;
+      opacity: .85;
+    }
+
+    @keyframes spinBorder {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ── Ripple đa lớp: sóng vàng + hạt bắn tung tóe ── */
+    .wow-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 220, 120, 0.9), rgba(244, 163, 29, 0.5) 60%, transparent 75%);
+      transform: scale(0);
+      pointer-events: none;
+      animation: wowRippleAnim .65s cubic-bezier(.2, .8, .3, 1) forwards;
+      z-index: 22;
+      box-shadow: 0 0 18px 4px rgba(244, 163, 29, 0.7);
+    }
+
+    @keyframes wowRippleAnim {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+
+      70% {
+        opacity: .7;
+      }
+
+      100% {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    .wow-spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff8dd;
+      pointer-events: none;
+      z-index: 23;
+      box-shadow: 0 0 6px 2px rgba(244, 163, 29, 0.9);
+      animation: wowSparkFly .5s ease-out forwards;
+    }
+
+    @keyframes wowSparkFly {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(var(--sx), var(--sy)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* ── Nháy hàng / cột: gradient quét qua thay vì phẳng ── */
+    @keyframes wowFlash {
+      0% {
+        background: linear-gradient(90deg, rgba(244, 163, 29, .75), rgba(244, 163, 29, .35));
+      }
+
+      60% {
+        background: rgba(244, 163, 29, .18);
+      }
+
+      100% {
+        background: transparent;
+      }
+    }
+
+    .wow-flash-row td {
+      animation: wowFlash .75s ease-out;
+    }
+
+    .wow-flash-col {
+      animation: wowFlashCol .75s ease-out;
+    }
+
+    @keyframes wowFlashCol {
+      0% {
+        background: linear-gradient(180deg, rgba(42, 90, 164, .7), rgba(42, 90, 164, .3));
+      }
+
+      60% {
+        background: rgba(42, 90, 164, .15);
+      }
+
+      100% {
+        background: transparent;
+      }
+    }
+
+    /* icon "nảy" khi vừa đổi ca */
+    .wow-pop .chk {
+      animation: wowPopIcon .45s cubic-bezier(.34, 1.8, .64, 1);
+    }
+
+    @keyframes wowPopIcon {
+      0% {
+        transform: scale(0.2) rotate(-25deg);
+        opacity: 0;
+      }
+
+      60% {
+        transform: scale(1.35) rotate(8deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    /* ── Spotlight beam: đậm hơn, có viền sáng rõ + đầu mút phát sáng ── */
+    #mxWrap {
+      position: relative;
+    }
+
+    .wow-beam {
+      position: absolute;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(90deg, transparent, rgba(244, 163, 29, 0.22), rgba(255, 210, 110, 0.5), rgba(244, 163, 29, 0.22), transparent);
+      opacity: 0;
+      transition: opacity .18s;
+      box-shadow: 0 0 20px 4px rgba(244, 163, 29, 0.35);
+    }
+
+    .wow-beam.show {
+      opacity: 1;
+    }
+
+    .wow-beam-v {
+      background: linear-gradient(180deg, transparent, rgba(42, 90, 164, 0.22), rgba(120, 170, 240, 0.55), rgba(42, 90, 164, 0.22), transparent);
+      box-shadow: 0 0 20px 4px rgba(42, 90, 164, 0.35);
+    }
+
+    /* điểm giao nhau crosshair phát sáng mạnh */
+    .wow-crosshair-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 7;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(244, 163, 29, 0.6) 60%, transparent 75%);
+      box-shadow: 0 0 16px 6px rgba(244, 163, 29, 0.6);
+      opacity: 0;
+      transition: opacity .15s, transform .1s;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    .wow-crosshair-dot.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Tên KTV phát sáng khi hover crosshair */
+    tbody.rows tr.row-hover td.nm {
+      text-shadow: 0 0 8px rgba(42, 90, 164, 0.5);
+      transform: scale(1.015);
+      transition: transform .15s, background .15s;
+    }

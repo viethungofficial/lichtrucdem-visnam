@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /truc-dem.html
+
+Sitemap: https://lich-truc-liart.vercel.app/sitemap.xml
